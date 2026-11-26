@@ -44,8 +44,14 @@ class LayananController extends Controller
             'fitur_1' => 'required|string',
             'fitur_2' => 'required|string',
             'fitur_3' => 'required|string',
-            'icon_color' => 'required|string|max:255',
+            'icon_color' => 'nullable|string|max:255',
+            'harga_dasar' => 'nullable|numeric|min:0',
+            'satuan' => 'nullable|string|max:30',
         ]);
+
+        if (empty($validated['icon_color'])) {
+            $validated['icon_color'] = 'var(--primary)';
+        }
 
         Layanan::create($validated);
 
@@ -88,6 +94,8 @@ class LayananController extends Controller
             'fitur_2' => 'required|string',
             'fitur_3' => 'required|string',
             'icon_color' => 'required|string|max:255',
+            'harga_dasar' => 'nullable|numeric|min:0',
+            'satuan' => 'nullable|string|max:30',
         ]);
 
         $layanan->update($validated);

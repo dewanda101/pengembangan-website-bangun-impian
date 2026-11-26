@@ -40,6 +40,10 @@ class KontakController extends Controller
 
         Kontak::create($validated);
 
+        if ($request->routeIs('admin.kontak.store') || ($request->user() && $request->user()->is_admin)) {
+            return redirect()->route('admin.kontak.index')->with('success', 'Kontak berhasil ditambahkan');
+        }
+
         // Redirect user to thank you page
         return redirect()->route('kontak.terima-kasih');
     }
@@ -86,5 +90,47 @@ class KontakController extends Controller
     {
         $kontak->delete();
         return redirect()->route('admin.kontak.index')->with('success', 'Pesan kontak berhasil dihapus');
+    }
+
+    /**
+     * Export contacts data to CSV.
+     */
+    public function exportCsv()
+    {
+        $kontaks = Kontak::latest()->get();
+        $fileName = 'kontak-bangunimpian-' . date('Y-m-d-His') . '.csv';
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$fileName}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+
+        $columns = ['ID', 'Nama', 'Email', 'Telepon', 'Jenis Proyek', 'Status', 'Pesan', 'Tanggal Masuk'];
+
+        $callback = function () use ($kontaks, $columns) {
+            $file = fopen('php://output', 'w');
+            // Write UTF-8 BOM for Microsoft Excel compatibility
+            fputs($file, "\xEF\xBB\xBF");
+            fputcsv($file, $columns);
+
+            foreach ($kontaks as $k) {
+                fputcsv($file, [
+                    $k->id,
+                    $k->nama,
+                    $k->email,
+                    $k->telepon,
+                    $k->jenis_proyek,
+                    $k->status,
+                    $k->pesan,
+                    $k->created_at->format('Y-m-d H:i:s'),
+                ]);
+            }
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 }

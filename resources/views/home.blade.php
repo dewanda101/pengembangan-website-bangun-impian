@@ -1,1102 +1,1364 @@
 @extends('layouts.app')
 
-@section('title', 'BangunImpian – Jasa Arsitek & Konstruksi Profesional Surabaya')
+@section('title', 'BangunImpian: Jasa Arsitek dan Kontraktor Konstruksi Surabaya')
+@section('meta_description', 'Jasa arsitektur, konstruksi bangunan baru, renovasi rumah, dan interior di Surabaya. Perencanaan terinci, transparansi RAB, dan garansi pelaksanaan.')
 
 @section('extra-css')
 <style>
-    /* =============================================
-       HOME PAGE STYLES
-    ============================================= */
-
-    /* -------- HERO -------- */
-    .hero {
+    /* Hero Section */
+    .home-hero {
         position: relative;
-        min-height: calc(100vh - 100px);
+        min-height: 85vh;
         display: flex;
         align-items: center;
+        background-color: var(--primary);
+        color: #ffffff;
+        padding: 5rem 0;
         overflow: hidden;
-        background: var(--primary);
     }
 
-    .hero-bg {
+    .home-hero-bg {
         position: absolute;
         inset: 0;
         background: url('/images/hero-bg.jpg') center/cover no-repeat;
-        transform: scale(1.06);
-        transition: transform 8s ease;
-        will-change: transform;
+        opacity: 0.28;
     }
 
-    .hero:hover .hero-bg { transform: scale(1); }
-
-    .hero-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            105deg,
-            rgba(10, 20, 38, 0.88) 0%,
-            rgba(14, 27, 46, 0.72) 50%,
-            rgba(14, 27, 46, 0.45) 100%
-        );
-    }
-
-    .hero-content {
+    .home-hero-content {
         position: relative;
         z-index: 2;
-        padding: 8rem 0 4rem;
-        max-width: 700px;
+        max-width: 720px;
     }
 
-    .hero-eyebrow {
+    .hero-eyebrow-badge {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
-        color: var(--accent);
-        font-size: 0.8rem;
+        gap: 0.5rem;
+        background: rgba(184, 148, 63, 0.15);
+        border: 1px solid var(--accent);
+        color: var(--accent-lt);
+        font-size: 0.82rem;
         font-weight: 700;
-        letter-spacing: 0.15em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        margin-bottom: 1.4rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
     }
 
-    .hero-eyebrow .line {
-        width: 30px;
-        height: 1.5px;
-        background: var(--accent);
-    }
-
-    .hero h1 {
+    .home-hero h1 {
         font-family: 'Playfair Display', serif;
-        font-size: clamp(2.8rem, 6vw, 4.5rem);
+        font-size: clamp(2.4rem, 5.5vw, 4rem);
         font-weight: 700;
-        color: white;
-        line-height: 1.12;
-        margin-bottom: 1.4rem;
-        letter-spacing: -0.5px;
+        line-height: 1.15;
+        margin-bottom: 1.25rem;
+        letter-spacing: -0.02em;
+        color: #ffffff;
     }
 
-    .hero h1 .gold { color: var(--accent); }
+    .home-hero h1 span {
+        color: var(--accent-lt);
+    }
 
-    .hero-desc {
-        font-size: 1.1rem;
-        color: rgba(255,255,255,0.78);
-        line-height: 1.75;
-        margin-bottom: 2.5rem;
-        max-width: 520px;
+    .home-hero p.lead-text {
+        font-size: 1.15rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 2.25rem;
     }
 
     .hero-actions {
         display: flex;
+        align-items: center;
         gap: 1rem;
         flex-wrap: wrap;
     }
 
-    .hero-stats {
-        position: relative;
-        z-index: 2;
-        background: var(--primary);
-        border-top: 1px solid rgba(200,169,110,0.2);
+    .btn-hero-primary {
+        background: var(--accent);
+        color: #000000;
+        font-weight: 700;
+        padding: 0.85rem 1.75rem;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: background 0.2s, transform 0.1s;
     }
 
-    .hero-stats-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 2rem;
+    .btn-hero-primary:hover {
+        background: var(--accent-lt);
+        color: #000000;
+    }
+
+    .btn-hero-secondary {
+        background: transparent;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 0.85rem 1.75rem;
+        border-radius: 6px;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #ffffff;
+        color: #ffffff;
+    }
+
+    /* Pillars Strip */
+    .pillars-section {
+        background: #08111d;
+        color: #ffffff;
+        padding: 2.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pillars-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 0;
+        gap: 2rem;
     }
 
-    .stat-item {
-        padding: 1.8rem 2rem;
-        border-right: 1px solid rgba(255,255,255,0.08);
-        text-align: center;
+    .pillar-card {
+        border-left: 3px solid var(--accent);
+        padding-left: 1rem;
     }
 
-    .stat-item:last-child { border-right: none; }
-
-    .stat-num {
-        font-family: 'Playfair Display', serif;
-        font-size: 2.4rem;
+    .pillar-card h2 {
+        font-size: 1rem;
         font-weight: 700;
-        color: var(--accent);
-        line-height: 1;
-        margin-bottom: 0.25rem;
+        color: #ffffff;
+        margin-bottom: 0.35rem;
     }
 
-    .stat-label {
-        font-size: 0.82rem;
-        color: rgba(255,255,255,0.6);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+    .pillar-card p {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+        line-height: 1.5;
     }
 
-    /* -------- ABOUT STRIP -------- */
-    .about-strip {
-        background: var(--section-bg);
-        padding: 6rem 0;
-    }
-
-    .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 5rem;
-        align-items: center;
-    }
-
-    .about-image-wrap {
-        position: relative;
-    }
-
-    .about-image-wrap img {
-        width: 100%;
-        border-radius: 16px;
-        display: block;
-        object-fit: cover;
-        height: 500px;
-        box-shadow: 0 30px 70px rgba(0,0,0,0.15);
-    }
-
-    .about-badge-float {
-        position: absolute;
-        bottom: -1.5rem;
-        right: -1.5rem;
-        background: var(--primary);
-        color: white;
-        padding: 1.6rem 2rem;
-        border-radius: 16px;
+    /* Section Headers */
+    .section-header-block {
         text-align: center;
-        box-shadow: 0 16px 40px rgba(0,0,0,0.25);
-        border: 1px solid rgba(200,169,110,0.25);
+        max-width: 680px;
+        margin: 0 auto 3rem;
     }
 
-    .about-badge-float strong {
-        font-family: 'Playfair Display', serif;
-        font-size: 2.6rem;
-        color: var(--accent);
-        display: block;
-        line-height: 1;
-    }
-
-    .about-badge-float span {
-        font-size: 0.78rem;
-        color: rgba(255,255,255,0.65);
-        letter-spacing: 0.06em;
+    .section-tag {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
     }
 
-    .about-features {
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        font-weight: 700;
+        color: var(--primary);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    /* Interactive Cost Estimator */
+    .calculator-section {
+        padding: 5.5rem 0;
+        background: #ffffff;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .calc-card-container {
+        background: #f8fafc;
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .calc-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-        margin-top: 2rem;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 3rem;
+        align-items: start;
     }
 
-    .about-feature {
+    .calc-option-group {
+        margin-bottom: 1.75rem;
+    }
+
+    .calc-label {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.75rem;
+    }
+
+    .calc-type-selector {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .calc-type-btn {
+        background: #ffffff;
+        border: 1.5px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 0.85rem;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .calc-type-btn:hover {
+        border-color: var(--accent);
+        background: #fafafa;
+    }
+
+    .calc-type-btn.is-active {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: #ffffff;
+    }
+
+    .calc-type-btn.is-active small {
+        color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .calc-slider-box {
+        background: #ffffff;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .calc-slider-header {
         display: flex;
-        align-items: flex-start;
-        gap: 0.85rem;
-        padding: 1.1rem;
-        background: white;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .calc-range-slider {
+        width: 100%;
+        accent-color: var(--primary);
+        cursor: pointer;
+    }
+
+    .calc-tier-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+    }
+
+    .calc-tier-btn {
+        background: #ffffff;
+        border: 1.5px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 0.85rem 0.65rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .calc-tier-btn:hover {
+        border-color: var(--accent);
+    }
+
+    .calc-tier-btn.is-active {
+        border-color: var(--accent);
+        background: rgba(184, 148, 63, 0.08);
+        outline: 2px solid var(--accent);
+    }
+
+    /* Result Box */
+    .calc-result-box {
+        background: var(--primary);
+        color: #ffffff;
         border-radius: 12px;
-        border: 1px solid rgba(0,0,0,0.06);
-        transition: all 0.3s;
+        padding: 2.25rem;
+        position: sticky;
+        top: 96px;
     }
 
-    .about-feature:hover {
-        border-color: rgba(200,169,110,0.4);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.07);
-        transform: translateY(-2px);
+    .calc-result-box h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.75);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
     }
 
-    .about-feature .icon {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, var(--accent), var(--gold));
+    .calc-price-display {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 3.5vw, 2.6rem);
+        font-weight: 800;
+        color: var(--accent-lt);
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+    }
+
+    .calc-breakdown-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        font-size: 0.88rem;
+    }
+
+    .calc-breakdown-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .calc-breakdown-list strong {
+        color: #ffffff;
+    }
+
+    .btn-wa-calc {
+        width: 100%;
+        background: #25d366;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.25rem;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: white;
+        gap: 0.5rem;
+        transition: background 0.2s;
+    }
+
+    .btn-wa-calc:hover {
+        background: #1eb857;
+        color: #ffffff;
+    }
+
+    /* Before-After Slider Section */
+    .transformation-section {
+        padding: 5rem 0;
+        background: var(--surface-stone);
+    }
+
+    .ba-slider-container {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+        height: 480px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        user-select: none;
+    }
+
+    .ba-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .ba-after-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 50%;
+        overflow: hidden;
+    }
+
+    .ba-after-wrap .ba-img {
+        width: 900px;
+        max-width: none;
+    }
+
+    .ba-divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 4px;
+        background: #ffffff;
+        cursor: ew-resize;
+        z-index: 10;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .ba-handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--primary);
+        border: 2px solid #ffffff;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         font-size: 0.9rem;
     }
 
-    .about-feature h5 {
-        font-size: 0.88rem;
+    .ba-label {
+        position: absolute;
+        bottom: 1.5rem;
+        z-index: 5;
+        padding: 0.4rem 0.85rem;
+        border-radius: 4px;
         font-weight: 700;
-        color: var(--primary);
-        margin-bottom: 0.2rem;
-    }
-
-    .about-feature p {
         font-size: 0.8rem;
-        color: var(--text-light);
-        line-height: 1.4;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
 
-    /* -------- SERVICES -------- */
-    .services-section {
-        padding: 7rem 0;
-        background: var(--primary);
+    .ba-label-before {
+        right: 1.5rem;
+        background: rgba(14, 27, 46, 0.85);
+        color: #ffffff;
     }
 
-    .services-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-bottom: 3.5rem;
-        gap: 2rem;
-        flex-wrap: wrap;
+    .ba-label-after {
+        left: 1.5rem;
+        background: var(--accent);
+        color: #000000;
+    }
+
+    /* Services Grid */
+    .services-overview {
+        padding: 5rem 0;
+        background: #ffffff;
     }
 
     .services-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
+        gap: 2rem;
     }
 
-    .service-card {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(200,169,110,0.15);
-        border-radius: 16px;
-        padding: 2.2rem;
-        transition: all 0.4s ease;
-        cursor: default;
-        position: relative;
-        overflow: hidden;
+    .service-item-card {
+        background: #ffffff;
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 2.25rem 2rem;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .service-card::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg, rgba(200,169,110,0.08) 0%, transparent 60%);
-        opacity: 0;
-        transition: opacity 0.4s;
+    .service-item-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
     }
-
-    .service-card:hover {
-        background: rgba(255,255,255,0.07);
-        border-color: rgba(200,169,110,0.45);
-        transform: translateY(-6px);
-        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    }
-
-    .service-card:hover::before { opacity: 1; }
 
     .service-icon-wrap {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(200,169,110,0.25), rgba(184,148,63,0.15));
-        border: 1px solid rgba(200,169,110,0.3);
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        background: var(--primary);
+        color: var(--accent-lt);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.4rem;
-        margin-bottom: 1.4rem;
-        transition: all 0.3s;
+        font-size: 1.35rem;
+        margin-bottom: 1.5rem;
     }
 
-    .service-card:hover .service-icon-wrap {
-        background: linear-gradient(135deg, var(--accent), var(--gold));
-        border-color: transparent;
-    }
-
-    .service-card h3 {
-        font-size: 1.1rem;
+    .service-item-card h3 {
+        font-size: 1.25rem;
         font-weight: 700;
-        color: white;
+        color: var(--primary);
         margin-bottom: 0.75rem;
     }
 
-    .service-card p {
-        font-size: 0.88rem;
-        color: rgba(255,255,255,0.55);
-        line-height: 1.7;
-        margin-bottom: 1.2rem;
+    .service-item-card p {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
     }
 
-    .service-link {
+    .service-features-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.5rem;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        font-size: 0.88rem;
+        color: var(--text-body);
+    }
+
+    .service-features-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .service-features-list i {
+        color: #1b7a43;
+        font-size: 0.8rem;
+    }
+
+    .service-card-action {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--primary);
+        text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
+        transition: color 0.2s;
+    }
+
+    .service-card-action:hover {
         color: var(--accent);
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition: gap 0.3s;
     }
 
-    .service-link:hover { gap: 0.7rem; color: var(--accent-lt); }
-
-    /* -------- PORTFOLIO PREVIEW -------- */
-    .portfolio-section {
-        padding: 7rem 0;
-        background: var(--white);
+    /* Portfolio Section */
+    .portfolio-showcase {
+        padding: 5rem 0;
+        background: var(--surface-stone);
     }
 
-    .portfolio-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-bottom: 3rem;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-    }
-
-    .portfolio-filter {
-        display: flex;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-        margin-bottom: 2rem;
-    }
-
-    .pf-btn {
-        padding: 0.5rem 1.3rem;
-        border-radius: 50px;
-        border: 1px solid rgba(0,0,0,0.12);
-        background: white;
-        color: var(--text-mid);
-        font-size: 0.85rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s;
-    }
-
-    .pf-btn.active, .pf-btn:hover {
-        background: var(--primary);
-        color: white;
-        border-color: var(--primary);
-    }
-
-    .portfolio-grid {
+    .portfolio-cards-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
+        gap: 2rem;
+        margin-bottom: 3rem;
     }
 
-    .portfolio-card {
-        border-radius: 16px;
+    .portfolio-item {
+        border-radius: 12px;
         overflow: hidden;
-        background: white;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-        transition: all 0.4s ease;
-        border: 1px solid rgba(0,0,0,0.06);
+        border: 1px solid var(--border-subtle);
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .portfolio-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 50px rgba(0,0,0,0.14);
+    .portfolio-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
     }
 
-    .portfolio-img {
+    .portfolio-thumb {
         position: relative;
         height: 240px;
+        background-color: #1a2f4a;
         overflow: hidden;
     }
 
-    .portfolio-img img {
+    .portfolio-thumb img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.6s ease;
+        transition: transform 0.4s ease;
     }
 
-    .portfolio-card:hover .portfolio-img img { transform: scale(1.08); }
-
-    .portfolio-img-placeholder {
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-md) 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: rgba(255,255,255,0.3);
-        font-size: 3rem;
-        transition: transform 0.6s ease;
+    .portfolio-item:hover .portfolio-thumb img {
+        transform: scale(1.04);
     }
 
-    .portfolio-card:hover .portfolio-img-placeholder { transform: scale(1.05); }
-
-    .portfolio-badge {
+    .portfolio-category-pill {
         position: absolute;
         top: 1rem;
         left: 1rem;
-        padding: 0.35rem 0.9rem;
-        border-radius: 50px;
+        background: rgba(14, 27, 46, 0.88);
+        color: #ffffff;
         font-size: 0.75rem;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        padding: 0.3rem 0.7rem;
+        border-radius: 4px;
+        letter-spacing: 0.04em;
     }
-
-    .badge-rumah     { background: rgba(14,27,46,0.85); color: var(--accent); }
-    .badge-komersial { background: rgba(200,169,110,0.9); color: var(--primary); }
-    .badge-ibadah    { background: rgba(39,174,96,0.85); color: white; }
-    .badge-lainya    { background: rgba(100,100,100,0.85); color: white; }
 
     .portfolio-body {
         padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
     }
 
-    .portfolio-body h4 {
-        font-size: 1rem;
+    .portfolio-body h3 {
+        font-size: 1.15rem;
         font-weight: 700;
         color: var(--primary);
         margin-bottom: 0.5rem;
-        line-height: 1.35;
     }
 
     .portfolio-body p {
-        font-size: 0.84rem;
-        color: var(--text-light);
-        line-height: 1.55;
-        margin-bottom: 1rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+        flex-grow: 1;
     }
 
     .portfolio-meta {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        align-items: center;
-        padding-top: 0.75rem;
-        border-top: 1px solid rgba(0,0,0,0.07);
+        padding-top: 1rem;
+        border-top: 1px solid #f1f5f9;
+        font-size: 0.85rem;
+        color: var(--text-muted);
     }
 
-    .portfolio-meta span {
-        font-size: 0.8rem;
-        color: var(--text-light);
-        display: flex;
-        align-items: center;
-        gap: 0.3rem;
-    }
-
-    .portfolio-meta span i { color: var(--accent); }
-
-    /* -------- PROCESS -------- */
+    /* Process Section */
     .process-section {
-        padding: 7rem 0;
-        background: var(--section-bg);
+        padding: 5rem 0;
+        background: #ffffff;
     }
 
-    .process-grid {
+    .process-steps-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 2rem;
-        margin-top: 4rem;
+        gap: 1.5rem;
+    }
+
+    .step-box {
+        background: #f8fafc;
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
         position: relative;
     }
 
-    .process-grid::before {
-        content: '';
-        position: absolute;
-        top: 30px;
-        left: calc(12.5% + 20px);
-        right: calc(12.5% + 20px);
-        height: 2px;
-        background: linear-gradient(90deg, var(--accent), var(--primary));
-        z-index: 0;
-    }
-
-    .process-step {
-        text-align: center;
-        position: relative;
-        z-index: 1;
-    }
-
-    .process-num {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--accent), var(--gold));
-        color: var(--primary);
+    .step-number {
         font-family: 'Playfair Display', serif;
-        font-size: 1.4rem;
+        font-size: 2.2rem;
         font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 1.2rem;
-        box-shadow: 0 8px 24px rgba(200,169,110,0.35);
-        border: 3px solid var(--section-bg);
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 1rem;
     }
 
-    .process-step h4 {
-        font-size: 0.95rem;
+    .step-box h3 {
+        font-size: 1.1rem;
         font-weight: 700;
         color: var(--primary);
         margin-bottom: 0.5rem;
     }
 
-    .process-step p {
-        font-size: 0.83rem;
-        color: var(--text-light);
-        line-height: 1.6;
-    }
-
-    /* -------- TESTIMONIAL -------- */
-    .testimonial-section {
-        padding: 7rem 0;
-        background: var(--primary);
-        overflow: hidden;
-    }
-
-    .testimonial-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        margin-top: 3.5rem;
-    }
-
-    .testimonial-card {
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(200,169,110,0.15);
-        border-radius: 16px;
-        padding: 2rem;
-        transition: all 0.4s;
-    }
-
-    .testimonial-card:hover {
-        border-color: rgba(200,169,110,0.4);
-        background: rgba(255,255,255,0.07);
-        transform: translateY(-4px);
-    }
-
-    .testimonial-stars {
-        color: var(--accent);
-        font-size: 0.85rem;
-        margin-bottom: 1rem;
-        letter-spacing: 2px;
-    }
-
-    .testimonial-card blockquote {
-        font-size: 0.9rem;
-        color: rgba(255,255,255,0.7);
-        line-height: 1.75;
-        margin-bottom: 1.5rem;
-        font-style: italic;
-    }
-
-    .testimonial-author {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .testimonial-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--accent), var(--gold));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--primary);
-        font-weight: 700;
-        font-size: 1rem;
-    }
-
-    .testimonial-info strong {
-        display: block;
+    .step-box p {
         font-size: 0.88rem;
-        font-weight: 700;
-        color: white;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin: 0;
     }
 
-    .testimonial-info span {
-        font-size: 0.78rem;
-        color: rgba(255,255,255,0.5);
-    }
-
-    /* -------- CTA -------- */
-    .cta-section {
-        padding: 7rem 0;
-        background: var(--section-bg);
-    }
-
-    .cta-card {
+    /* Consultation Callout */
+    .consultation-cta-banner {
         background: var(--primary);
-        border-radius: 24px;
-        padding: 5rem 4rem;
-        text-align: center;
+        color: #ffffff;
+        padding: 5rem 0;
         position: relative;
         overflow: hidden;
     }
 
-    .cta-card::before {
-        content: '';
-        position: absolute;
-        top: -60%;
-        right: -10%;
-        width: 400px;
-        height: 400px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(200,169,110,0.18) 0%, transparent 70%);
+    .cta-inner-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 3.5rem 2.5rem;
+        text-align: center;
+        max-width: 840px;
+        margin: 0 auto;
     }
 
-    .cta-card h2 {
+    .cta-inner-card h2 {
         font-family: 'Playfair Display', serif;
-        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-size: clamp(2rem, 4vw, 3rem);
         font-weight: 700;
-        color: white;
+        line-height: 1.2;
         margin-bottom: 1rem;
-        position: relative;
+        color: #ffffff;
     }
 
-    .cta-card h2 span { color: var(--accent); }
-
-    .cta-card p {
-        font-size: 1rem;
-        color: rgba(255,255,255,0.7);
-        max-width: 500px;
-        margin: 0 auto 2.5rem;
-        position: relative;
+    .cta-inner-card h2 span {
+        color: var(--accent-lt);
     }
 
-    .cta-actions {
+    .cta-inner-card p {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.82);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.7;
+    }
+
+    .cta-buttons-wrap {
         display: flex;
-        gap: 1rem;
+        align-items: center;
         justify-content: center;
+        gap: 1rem;
         flex-wrap: wrap;
-        position: relative;
     }
 
-    /* -------- RESPONSIVE -------- */
-
-    /* Tablet landscape */
-    @media (max-width: 1024px) {
-        .services-grid { grid-template-columns: repeat(2, 1fr); }
-        .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
-        .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
-        .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
-        .process-grid { grid-template-columns: repeat(2, 1fr); }
-        .process-grid::before { display: none; }
-
-        .about-grid { gap: 3rem; }
-        .about-image-wrap img { height: 400px; }
-
-        .services-header { flex-direction: column; align-items: flex-start; }
-        .portfolio-header { flex-direction: column; align-items: flex-start; }
+    /* Responsive */
+    @media (max-width: 991px) {
+        .pillars-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .calc-grid {
+            grid-template-columns: 1fr;
+        }
+        .services-grid,
+        .portfolio-cards-grid,
+        .process-steps-grid {
+            grid-template-columns: 1fr;
+        }
+        .ba-slider-container {
+            height: 340px;
+        }
     }
 
-    /* Tablet portrait / large phone */
-    @media (max-width: 768px) {
-        .hero { min-height: auto; }
-        .hero-content { padding: 7rem 0 3rem; }
-        .hero h1 { font-size: 2.2rem; }
-        .hero-desc { font-size: 0.95rem; max-width: 100%; }
-        .hero-eyebrow { font-size: 0.7rem; }
-
-        .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
-        .stat-item { padding: 1.2rem 1rem; }
-        .stat-item:nth-child(2) { border-right: none; }
-        .stat-num { font-size: 1.8rem; }
-        .stat-label { font-size: 0.72rem; }
-
-        .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-        .about-image-wrap img { height: 300px; }
-        .about-badge-float { position: static; margin-top: 1rem; display: inline-block; }
-        .about-features { grid-template-columns: 1fr 1fr; }
-
-        .services-grid { grid-template-columns: 1fr; }
-        .portfolio-grid { grid-template-columns: 1fr; }
-        .testimonial-grid { grid-template-columns: 1fr; }
-        .process-grid { grid-template-columns: repeat(2, 1fr); }
-
-        .cta-card { padding: 3rem 1.5rem; border-radius: 16px; }
-
-        .section-heading { font-size: 1.8rem; }
-
-        .services-section,
-        .portfolio-section,
-        .testimonial-section,
-        .process-section,
-        .cta-section,
-        .about-strip { padding: 4rem 0; }
-    }
-
-    /* Small phone */
-    @media (max-width: 480px) {
-        .hero-content { padding: 6rem 0 2.5rem; }
-        .hero h1 { font-size: 1.8rem; line-height: 1.2; }
-        .hero-desc { font-size: 0.88rem; margin-bottom: 1.8rem; }
-        .hero-actions { flex-direction: column; }
-        .hero-actions a { width: 100%; justify-content: center; }
-
-        .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
-        .stat-num { font-size: 1.5rem; }
-        .stat-label { font-size: 0.65rem; }
-        .stat-item { padding: 1rem 0.75rem; }
-
-        .about-features { grid-template-columns: 1fr; }
-        .about-image-wrap img { height: 220px; }
-
-        .process-grid { grid-template-columns: 1fr; }
-
-        .service-card { padding: 1.5rem; }
-        .testimonial-card { padding: 1.5rem; }
-
-        .cta-card { padding: 2.5rem 1.2rem; }
-        .cta-card h2 { font-size: 1.5rem; }
-        .cta-card p { font-size: 0.88rem; }
-        .cta-actions { flex-direction: column; }
-        .cta-actions a { width: 100%; justify-content: center; }
-
-        .portfolio-filter { gap: 0.35rem; }
-        .pf-btn { padding: 0.4rem 0.9rem; font-size: 0.78rem; }
-
-        .section-heading { font-size: 1.5rem; }
-        .section-desc { font-size: 0.88rem; }
-        .section-badge { font-size: 0.7rem; padding: 0.35rem 0.9rem; }
+    @media (max-width: 575px) {
+        .pillars-grid {
+            grid-template-columns: 1fr;
+        }
+        .calc-type-selector,
+        .calc-tier-cards {
+            grid-template-columns: 1fr;
+        }
+        .cta-inner-card {
+            padding: 2.5rem 1.5rem;
+        }
     }
 </style>
 @endsection
 
 @section('content')
-
-{{-- ===== HERO ===== --}}
-<section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
-    <div class="container">
-        <div class="hero-content" data-aos="fade-up">
-            <div class="hero-eyebrow">
-                <span class="line"></span>
-                Jasa Arsitek & Konstruksi Profesional
+<!-- Hero Section -->
+<section class="home-hero" aria-labelledby="hero-main-title">
+    <div class="home-hero-bg" aria-hidden="true"></div>
+    <div class="content-container">
+        <div class="home-hero-content">
+            <div class="hero-eyebrow-badge">
+                <i class="fas fa-compass-drafting" aria-hidden="true"></i>
+                Jasa Arsitektur & Kontraktor Surabaya
             </div>
-            <h1>Wujudkan Bangunan<br><span class="gold">Impian Anda</span></h1>
-            <p class="hero-desc">
-                Dari desain konseptual hingga konstruksi final — kami hadir sebagai mitra terpercaya untuk setiap tahap proyek bangunan Anda di Surabaya dan sekitarnya.
+            <h1 id="hero-main-title">
+                Rancang dan Bangun Hunian Idaman Anda <span>Dengan Presisi</span>
+            </h1>
+            <p class="lead-text">
+                Perencanaan arsitektur matang, perhitungan struktur teruji, dan pelaksanaan konstruksi bergaransi. Kami mendampingi proyek Anda dari lahan kosong hingga serah terima kunci.
             </p>
             <div class="hero-actions">
-                <a href="{{ route('kontak') }}" class="btn-gold">
-                    <i class="fas fa-comments"></i> Konsultasi Gratis
+                <a href="#kalkulator-biaya" class="btn-hero-primary">
+                    <i class="fas fa-calculator" aria-hidden="true"></i>
+                    Simulasi Biaya Bangun
                 </a>
-                <a href="{{ route('portofolio') }}" class="btn-outline-white">
-                    <i class="fas fa-images"></i> Lihat Portofolio
+                <a href="{{ route('portofolio') }}" class="btn-hero-secondary">
+                    <i class="fas fa-images" aria-hidden="true"></i>
+                    Lihat Galeri Portofolio
                 </a>
             </div>
         </div>
     </div>
 </section>
 
-{{-- Stats bar as standalone section --}}
-<div class="hero-stats">
-    <div class="hero-stats-inner">
-        <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
-            <div class="stat-num">35+</div>
-            <div class="stat-label">Tahun Pengalaman</div>
-        </div>
-        <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
-            <div class="stat-num">200+</div>
-            <div class="stat-label">Proyek Selesai</div>
-        </div>
-        <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
-            <div class="stat-num">98%</div>
-            <div class="stat-label">Kepuasan Klien</div>
-        </div>
-        <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
-            <div class="stat-num">50+</div>
-            <div class="stat-label">Tim Profesional</div>
+<!-- 4 Pillars Section -->
+<section class="pillars-section" aria-label="Standar Mutu Pelaksanaan">
+    <div class="content-container">
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <h2>RAB Terbuka & Detail</h2>
+                <p>Spesifikasi material dan volume pekerjaan dihitung transparan tanpa biaya tersembunyi.</p>
+            </div>
+            <div class="pillar-card">
+                <h2>Gambar Kerja Lengkap (DED)</h2>
+                <p>Rancangan arsitektur, struktur, dan MEP detail sebelum pekerjaan fisik dimulai.</p>
+            </div>
+            <div class="pillar-card">
+                <h2>Pengawasan Lapangan Rutin</h2>
+                <p>Mandor dan insinyur lapangan memastikan mutu pasangan sesuai standar teknis.</p>
+            </div>
+            <div class="pillar-card">
+                <h2>Garansi Pemeliharaan</h2>
+                <p>Jaminan purna jual dan pemeliharaan berkala setelah serah terima bangunan.</p>
+            </div>
         </div>
     </div>
-</div>
+</section>
 
+<!-- INTERACTIVE FEATURE: Realtime Construction Cost Estimator -->
+<section class="calculator-section" id="kalkulator-biaya" aria-labelledby="calc-heading">
+    <div class="content-container">
+        <div class="section-header-block">
+            <span class="section-tag">Fitur Interaktif</span>
+            <h2 id="calc-heading" class="section-title">Kalkulator Simulasi Biaya Bangun</h2>
+            <p class="section-desc">Hitung perkiraan kasar anggaran pembangunan rumah atau renovasi Anda di Surabaya secara instan dan realistis.</p>
+        </div>
 
-{{-- ===== ABOUT ===== --}}
-<section class="about-strip">
-    <div class="container">
-        <div class="about-grid">
-            <div class="about-image-wrap" data-aos="fade-right">
-                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&h=600&fit=crop&q=80"
-                     alt="Tim BangunImpian sedang bekerja di proyek">
-                <div class="about-badge-float">
-                    <strong>35+</strong>
-                    <span>Tahun Kepercayaan</span>
+        <div class="calc-card-container">
+            <div class="calc-grid">
+                <!-- Controls Side -->
+                <div class="calc-controls">
+                    <!-- Type Selector -->
+                    <div class="calc-option-group">
+                        <label class="calc-label">1. Pilih Jenis Proyek</label>
+                        <div class="calc-type-selector" role="group" aria-label="Jenis Proyek">
+                            <button type="button" class="calc-type-btn is-active" data-rate-std="3500000" data-rate-mid="4500000" data-rate-lux="6200000" data-duration="4-5">
+                                <strong class="d-block">Rumah 1 Lantai</strong>
+                                <small class="text-muted">Bangun Baru Standar SNI</small>
+                            </button>
+                            <button type="button" class="calc-type-btn" data-rate-std="4300000" data-rate-mid="5600000" data-rate-lux="7500000" data-duration="6-7">
+                                <strong class="d-block">Rumah 2 Lantai</strong>
+                                <small class="text-muted">Struktur Bertingkat Kuat</small>
+                            </button>
+                            <button type="button" class="calc-type-btn" data-rate-std="3800000" data-rate-mid="5000000" data-rate-lux="6800000" data-duration="5-6">
+                                <strong class="d-block">Ruko / Komersial</strong>
+                                <small class="text-muted">Ruang Usaha Fleksibel</small>
+                            </button>
+                            <button type="button" class="calc-type-btn" data-rate-std="2500000" data-rate-mid="3800000" data-rate-lux="5200000" data-duration="2-3">
+                                <strong class="d-block">Renovasi Total</strong>
+                                <small class="text-muted">Pembaruan Struktur & Fasad</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Area Slider -->
+                    <div class="calc-option-group">
+                        <div class="calc-slider-header">
+                            <label for="calcAreaInput" class="calc-label mb-0">2. Rencana Luas Bangunan</label>
+                            <span class="fs-5 fw-bold text-primary"><span id="calcAreaDisplay">120</span> m²</span>
+                        </div>
+                        <div class="calc-slider-box">
+                            <input type="range"
+                                   id="calcAreaInput"
+                                   class="calc-range-slider"
+                                   min="36"
+                                   max="500"
+                                   value="120"
+                                   step="2"
+                                   aria-label="Geser untuk mengatur luas bangunan dalam meter persegi">
+                            <div class="d-flex justify-content-between text-muted small mt-2">
+                                <span>36 m² (Kecil)</span>
+                                <span>150 m² (Sedang)</span>
+                                <span>500 m² (Besar)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Material Tier -->
+                    <div class="calc-option-group">
+                        <label class="calc-label">3. Kelas Spesifikasi Material</label>
+                        <div class="calc-tier-cards" role="group" aria-label="Spesifikasi Material">
+                            <button type="button" class="calc-tier-btn" data-tier="std">
+                                <div class="fw-bold text-dark">Standar SNI</div>
+                                <small class="text-muted d-block mt-1">Granit 60x60, Kusen Alum 3", Rangka Baja Ringan</small>
+                            </button>
+                            <button type="button" class="calc-tier-btn is-active" data-tier="mid">
+                                <div class="fw-bold text-dark">Menengah Favorit</div>
+                                <small class="text-muted d-block mt-1">Granit 80x80, Kusen Alum 4", Cat Premium Weather Shield</small>
+                            </button>
+                            <button type="button" class="calc-tier-btn" data-tier="lux">
+                                <div class="fw-bold text-dark">Mewah Eksklusif</div>
+                                <small class="text-muted d-block mt-1">Lantai Marmer, Smart Lock, Sanitasi Premium Luxury</small>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div data-aos="fade-left">
-                <div class="section-badge">Tentang BangunImpian</div>
-                <h2 class="section-heading">Membangun Kepercayaan,<br><span class="accent">Satu Proyek Sekaligus</span></h2>
-                <p class="section-desc">
-                    Sejak berdiri, BangunImpian telah menjadi pilihan utama keluarga dan pelaku bisnis di Surabaya untuk mewujudkan bangunan berkualitas tinggi. Kami percaya bahwa setiap bangunan adalah warisan yang bertahan lintas generasi.
-                </p>
+                <!-- Live Results Side -->
+                <div class="calc-result-box">
+                    <h3>Perkiraan Total Anggaran</h3>
+                    <div class="calc-price-display" id="calcPriceDisplay">Rp 540.000.000</div>
 
-                <div class="about-features">
-                    <div class="about-feature">
-                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
-                        <div>
-                            <h5>Bergaransi</h5>
-                            <p>Garansi struktur & finishing setiap proyek</p>
-                        </div>
-                    </div>
-                    <div class="about-feature">
-                        <div class="icon"><i class="fas fa-users"></i></div>
-                        <div>
-                            <h5>Tim Ahli</h5>
-                            <p>Arsitek, insinyur & kontraktor bersertifikat</p>
-                        </div>
-                    </div>
-                    <div class="about-feature">
-                        <div class="icon"><i class="fas fa-clock"></i></div>
-                        <div>
-                            <h5>Tepat Waktu</h5>
-                            <p>Komitmen penyelesaian sesuai jadwal</p>
-                        </div>
-                    </div>
-                    <div class="about-feature">
-                        <div class="icon"><i class="fas fa-tags"></i></div>
-                        <div>
-                            <h5>Harga Transparan</h5>
-                            <p>RAB detail tanpa biaya tersembunyi</p>
-                        </div>
-                    </div>
-                </div>
+                    <ul class="calc-breakdown-list">
+                        <li>
+                            <span>Jenis Proyek:</span>
+                            <strong id="calcProjectTypeDisplay">Rumah 1 Lantai</strong>
+                        </li>
+                        <li>
+                            <span>Luas Bangunan:</span>
+                            <strong id="calcBreakdownArea">120 m²</strong>
+                        </li>
+                        <li>
+                            <span>Spesifikasi Material:</span>
+                            <strong id="calcTierDisplay">Menengah Favorit</strong>
+                        </li>
+                        <li>
+                            <span>Biaya per Meter:</span>
+                            <strong id="calcRatePerM2">Rp 4.500.000 / m²</strong>
+                        </li>
+                        <li>
+                            <span>Estimasi Durasi:</span>
+                            <strong id="calcDurationDisplay">4 - 5 Bulan</strong>
+                        </li>
+                    </ul>
 
-                <div style="margin-top: 2.2rem;">
-                    <a href="{{ route('tentang') }}" class="btn-outline-dark">
-                        <i class="fas fa-arrow-right"></i> Selengkapnya
+                    <a id="calcWhatsAppBtn"
+                       href="#"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-wa-calc">
+                        <i class="fab fa-whatsapp fa-lg" aria-hidden="true"></i>
+                        <span>Kirim Simulasi Ini ke WhatsApp</span>
                     </a>
+                    <small class="d-block text-center text-white-50 mt-2" style="font-size: 0.78rem;">
+                        *Simulasi merupakan estimasi acuan awal. Anggaran final disusun transparan melalui survey lokasi dan gambar kerja detail.
+                    </small>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- ===== SERVICES ===== --}}
-<section class="services-section">
-    <div class="container">
-        <div class="services-header">
-            <div data-aos="fade-right">
-                <div class="section-badge dark">Layanan Kami</div>
-                <h2 class="section-heading light">Solusi Lengkap<br><span class="accent">Untuk Bangunan Anda</span></h2>
+<!-- INTERACTIVE FEATURE: Before & After Renovation Transformation Slider -->
+<section class="transformation-section" aria-labelledby="transformation-heading">
+    <div class="content-container">
+        <div class="section-header-block">
+            <span class="section-tag">Transformasi Visual</span>
+            <h2 id="transformation-heading" class="section-title">Hasil Renovasi: Sebelum & Sesudah</h2>
+            <p class="section-desc">Geser garis pemisah di bawah ini untuk melihat langsung transformasi mutu pengerjaan renovasi bangunan kami.</p>
+        </div>
+
+        <div class="ba-slider-container" id="baSlider">
+            <!-- Before Image (Underneath) -->
+            <img src="/images/kontruksi baru.jpg" alt="Kondisi awal proyek sebelum renovasi" class="ba-img">
+            <span class="ba-label ba-label-before">Sebelum Renovasi</span>
+
+            <!-- After Image (Revealed by width) -->
+            <div class="ba-after-wrap" id="baAfterWrap">
+                <img src="/images/hero-bg.jpg" alt="Hasil akhir proyek setelah renovasi BangunImpian" class="ba-img">
+                <span class="ba-label ba-label-after">Hasil BangunImpian</span>
             </div>
-            <div data-aos="fade-left">
-                <a href="{{ route('layanan') }}" class="btn-gold">Semua Layanan <i class="fas fa-arrow-right"></i></a>
+
+            <!-- Divider with Draggable Handle -->
+            <div class="ba-divider" id="baDivider" role="slider" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Geser untuk membandingkan sebelum dan sesudah renovasi" tabindex="0">
+                <div class="ba-handle" aria-hidden="true">
+                    <i class="fas fa-arrows-left-right"></i>
+                </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Overview -->
+<section class="services-overview" aria-labelledby="services-heading">
+    <div class="content-container">
+        <div class="section-header-block">
+            <span class="section-tag">Layanan Konstruksi</span>
+            <h2 id="services-heading" class="section-title">Solusi Menyeluruh untuk Proyek Bangunan Anda</h2>
+            <p class="section-desc">Pilihan layanan fleksibel, dapat disesuaikan dengan skala dan target anggaran yang Anda tentukan.</p>
         </div>
 
         <div class="services-grid">
             @php
-                $services = [
-                    ['icon' => 'fas fa-drafting-compass', 'color' => '#c8a96e', 'title' => 'Desain Arsitektur', 'desc' => 'Desain custom yang menggabungkan estetika dan fungsi. Dari konsep hingga gambar kerja siap bangun dengan render 3D berkualitas tinggi.'],
-                    ['icon' => 'fas fa-hard-hat', 'color' => '#e8c98e', 'title' => 'Konstruksi', 'desc' => 'Pelaksanaan pembangunan dengan material premium, pengawasan ketat, dan standar kualitas internasional yang terjamin.'],
-                    ['icon' => 'fas fa-couch', 'color' => '#b8943f', 'title' => 'Interior Design', 'desc' => 'Ruang yang fungsional sekaligus merefleksikan kepribadian Anda. Konsep personal dengan material pilihan terbaik.'],
-                    ['icon' => 'fas fa-tools', 'color' => '#c8a96e', 'title' => 'Renovasi', 'desc' => 'Transformasi ruang lama menjadi tampilan baru yang segar. Renovasi parsial maupun total dengan minimal gangguan.'],
-                    ['icon' => 'fas fa-store', 'color' => '#e8c98e', 'title' => 'Desain Komersial', 'desc' => 'Ruang bisnis yang dirancang untuk meningkatkan penjualan dan menciptakan pengalaman pelanggan yang berkesan.'],
-                    ['icon' => 'fas fa-mosque', 'color' => '#b8943f', 'title' => 'Proyek Spesial', 'desc' => 'Masjid, gedung serbaguna, dan bangunan khusus dengan keahlian teknis tinggi dan detail finishing premium.'],
-                ];
+                $dbServices = \App\Models\Layanan::all();
             @endphp
 
-            @foreach($services as $i => $svc)
-            <div class="service-card" data-aos="fade-up" data-aos-delay="{{ $i * 80 }}">
-                <div class="service-icon-wrap" style="color: {{ $svc['color'] }}">
-                    <i class="{{ $svc['icon'] }}"></i>
-                </div>
-                <h3>{{ $svc['title'] }}</h3>
-                <p>{{ $svc['desc'] }}</p>
-                <a href="{{ route('layanan') }}" class="service-link">
-                    Pelajari lebih lanjut <i class="fas fa-arrow-right fa-xs"></i>
-                </a>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- ===== PORTFOLIO PREVIEW ===== --}}
-<section class="portfolio-section">
-    <div class="container">
-        <div class="portfolio-header">
-            <div data-aos="fade-right">
-                <div class="section-badge">Portofolio</div>
-                <h2 class="section-heading">Karya-Karya<br><span class="accent">Terbaik Kami</span></h2>
-            </div>
-            <div data-aos="fade-left">
-                <a href="{{ route('portofolio') }}" class="btn-outline-dark">
-                    Semua Proyek <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <div class="portfolio-filter" data-aos="fade-up">
-            <button class="pf-btn active" onclick="filterPF(this, 'semua')">Semua</button>
-            <button class="pf-btn" onclick="filterPF(this, 'rumah')">Rumah</button>
-            <button class="pf-btn" onclick="filterPF(this, 'komersial')">Komersial</button>
-            <button class="pf-btn" onclick="filterPF(this, 'ibadah')">Tempat Ibadah</button>
-            <button class="pf-btn" onclick="filterPF(this, 'lainya')">Lainnya</button>
-        </div>
-
-        <div class="portfolio-grid" id="pf-grid">
-            @php $portfolios = \App\Models\Portfolio::latest()->take(6)->get(); @endphp
-            @forelse($portfolios as $i => $item)
-            <div class="portfolio-card pf-item" data-cat="{{ strtolower($item->kategori) }}"
-                 data-aos="fade-up" data-aos-delay="{{ ($i % 3) * 100 }}">
-                <div class="portfolio-img">
-                    @if($item->gambar)
-                        <img src="{{ Storage::url($item->gambar) }}" alt="{{ $item->nama_proyek }}" loading="lazy">
-                    @else
-                        <div class="portfolio-img-placeholder">
+            @if($dbServices->isNotEmpty())
+                @foreach($dbServices as $service)
+                    <article class="service-item-card">
+                        <div class="service-icon-wrap" aria-hidden="true">
                             <i class="fas fa-building"></i>
                         </div>
-                    @endif
-                    <span class="portfolio-badge badge-{{ strtolower($item->kategori) }}">
-                        @php
-                            $k = strtolower($item->kategori);
-                            if ($k === 'ibadah') echo 'Tempat Ibadah';
-                            elseif ($k === 'lainya') echo 'Lainnya';
-                            else echo ucfirst($k);
-                        @endphp
-                    </span>
-                </div>
-                <div class="portfolio-body">
-                    <h4>{{ $item->judul }}</h4>
-                    <p>{{ $item->deskripsi }}</p>
-                    <div class="portfolio-meta">
-                        <span><i class="fas fa-ruler-combined"></i> {{ $item->luas }}</span>
-                        <span><i class="fas fa-calendar-alt"></i> {{ $item->tahun }}</span>
-                    </div>
-                </div>
-            </div>
-            @empty
-            <div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-light);">
-                <i class="fas fa-images fa-3x" style="margin-bottom:1rem; opacity:0.4"></i>
-                <p>Portfolio sedang dipersiapkan. Segera hadir!</p>
-            </div>
-            @endforelse
+                        <h3>{{ $service->judul }}</h3>
+                        <p>{{ $service->deskripsi }}</p>
+
+                        <ul class="service-features-list">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> {{ $service->fitur_1 }}</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> {{ $service->fitur_2 }}</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> {{ $service->fitur_3 }}</li>
+                        </ul>
+
+                        <div>
+                            <a href="{{ route('kontak') }}" class="service-card-action">
+                                Konsultasikan Layanan Ini <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                @endforeach
+            @else
+                <!-- Fallback standard services -->
+                <article class="service-item-card">
+                    <div class="service-icon-wrap" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                    <h3>Desain Arsitektur & Struktur</h3>
+                    <p>Perencanaan denah fungsional, fasad estetis, visualisasi 3D realistis, dan gambar kerja teknis (DED) siap bangun.</p>
+                    <ul class="service-features-list">
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Denah 2D & Visualisasi 3D</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Perhitungan Struktur Aman</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Estimasi Rincian Anggaran (RAB)</li>
+                    </ul>
+                    <a href="{{ route('kontak') }}" class="service-card-action">Konsultasikan Layanan Ini <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="service-item-card">
+                    <div class="service-icon-wrap" aria-hidden="true"><i class="fas fa-trowel-bricks"></i></div>
+                    <h3>Konstruksi Bangunan Baru</h3>
+                    <p>Pelaksanaan konstruksi rumah tinggal, ruko, maupun gedung komersial dengan material teruji dan tukang terlatih.</p>
+                    <ul class="service-features-list">
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Pondasi & Struktur Beton Bertulang</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Pasangan Dinding & Atap Baja Ringan</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Laporan Progres Mingguan Teratur</li>
+                    </ul>
+                    <a href="{{ route('kontak') }}" class="service-card-action">Konsultasikan Layanan Ini <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="service-item-card">
+                    <div class="service-icon-wrap" aria-hidden="true"><i class="fas fa-hammer"></i></div>
+                    <h3>Renovasi & Perluasan Ruang</h3>
+                    <p>Pembaruan tata ruang, penambahan lantai, perbaikan struktur rusak, serta peremajaan fasad rumah lama.</p>
+                    <ul class="service-features-list">
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Survey Kondisi Struktur Awal</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Pengerjaan Rapi & Terjadwal</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> Garansi Kebocoran & Finishing</li>
+                    </ul>
+                    <a href="{{ route('kontak') }}" class="service-card-action">Konsultasikan Layanan Ini <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+                </article>
+            @endif
         </div>
     </div>
 </section>
 
-{{-- ===== PROCESS ===== --}}
-<section class="process-section">
-    <div class="container" style="text-align:center;">
-        <div data-aos="fade-up">
-            <div class="section-badge" style="margin: 0 auto 1rem;">Cara Kerja Kami</div>
-            <h2 class="section-heading" style="margin: 0 auto 0.75rem;">Proses Sederhana,<br><span class="accent">Hasil Luar Biasa</span></h2>
+<!-- Portfolio Showcase Section -->
+<section class="portfolio-showcase" aria-labelledby="portfolio-heading">
+    <div class="content-container">
+        <div class="section-header-block">
+            <span class="section-tag">Portofolio Terpilih</span>
+            <h2 id="portfolio-heading" class="section-title">Dokumentasi Hasil Pekerjaan di Lapangan</h2>
+            <p class="section-desc">Koleksi dokumentasi proyek residensial dan komersial yang telah kami selesaikan di Surabaya dan Jawa Timur.</p>
         </div>
 
-        <div class="process-grid">
+        <div class="portfolio-cards-grid">
             @php
-                $steps = [
-                    ['num'=>'01','title'=>'Konsultasi','desc'=>'Diskusi kebutuhan, visi, dan anggaran proyek Anda secara gratis bersama tim ahli kami'],
-                    ['num'=>'02','title'=>'Desain','desc'=>'Tim arsitek menyusun konsep desain beserta visualisasi 3D dan estimasi RAB yang detail'],
-                    ['num'=>'03','title'=>'Konstruksi','desc'=>'Pelaksanaan pembangunan dengan pengawasan ketat dan laporan progress berkala'],
-                    ['num'=>'04','title'=>'Selesai','desc'=>'Serah terima proyek dengan inspeksi final dan garansi purna jual terjamin'],
-                ];
+                $showcaseProjects = \App\Models\Portfolio::latest()->take(3)->get();
             @endphp
-            @foreach($steps as $i => $step)
-            <div class="process-step" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
-                <div class="process-num">{{ $step['num'] }}</div>
-                <h4>{{ $step['title'] }}</h4>
-                <p>{{ $step['desc'] }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
 
-{{-- ===== TESTIMONIALS ===== --}}
-<section class="testimonial-section">
-    <div class="container">
-        <div style="text-align:center;" data-aos="fade-up">
-            <div class="section-badge dark" style="margin: 0 auto 1rem;">Testimoni</div>
-            <h2 class="section-heading light" style="margin: 0 auto 0.5rem;">Kata Mereka <span class="accent">Tentang Kami</span></h2>
-            <p class="section-desc light" style="margin: 0 auto;">Kepercayaan klien adalah motivasi terbesar kami untuk terus berkarya</p>
-        </div>
-
-        <div class="testimonial-grid">
-            @php
-                $testimonials = [
-                    ['name'=>'Bapak Hendra S.', 'role'=>'Pemilik Rumah – Surabaya Barat', 'quote'=>'Sangat puas dengan hasil kerja BangunImpian. Desain rumah kami persis seperti yang diinginkan, bahkan lebih baik. Tim-nya ramah, profesional, dan tepat waktu!', 'init'=>'H'],
-                    ['name'=>'Ibu Rahayu W.', 'role'=>'Pemilik Kafe – Surabaya Pusat', 'quote'=>'Renovasi café kami selesai jauh melebihi ekspektasi. Detail finishing sangat rapi dan desain interiornya membuat pelanggan betah berlama-lama.', 'init'=>'R'],
-                    ['name'=>'Takmir Masjid Darussalam', 'role'=>'Proyek Masjid – Surabaya Utara', 'quote'=>'Alhamdulillah, pembangunan masjid kami berjalan lancar. BangunImpian sangat amanah dan kualitas bangunannya kokoh dan megah. Sangat direkomendasikan!', 'init'=>'M'],
-                ];
-            @endphp
-            @foreach($testimonials as $i => $t)
-            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="{{ $i * 120 }}">
-                <div class="testimonial-stars">★★★★★</div>
-                <blockquote>"{{ $t['quote'] }}"</blockquote>
-                <div class="testimonial-author">
-                    <div class="testimonial-avatar">{{ $t['init'] }}</div>
-                    <div class="testimonial-info">
-                        <strong>{{ $t['name'] }}</strong>
-                        <span>{{ $t['role'] }}</span>
+            @if($showcaseProjects->isNotEmpty())
+                @foreach($showcaseProjects as $project)
+                    <article class="portfolio-item">
+                        <div class="portfolio-thumb">
+                            <span class="portfolio-category-pill">{{ $project->kategori }}</span>
+                            @if($project->gambar)
+                                <img src="{{ Storage::url($project->gambar) }}"
+                                     alt="Dokumentasi fisik {{ $project->nama_proyek }}"
+                                     loading="lazy">
+                            @else
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white bg-secondary">
+                                    <i class="fas fa-building fa-2x" aria-hidden="true"></i>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="portfolio-body">
+                            <h3>{{ $project->nama_proyek }}</h3>
+                            <p>{{ $project->judul }}</p>
+                            <div class="portfolio-meta">
+                                <span><i class="fas fa-ruler-combined me-1 text-primary" aria-hidden="true"></i> {{ $project->luas }}</span>
+                                <span><i class="fas fa-calendar me-1 text-primary" aria-hidden="true"></i> Tahun {{ $project->tahun }}</span>
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
+            @else
+                <article class="portfolio-item">
+                    <div class="portfolio-thumb">
+                        <span class="portfolio-category-pill">Komersial</span>
+                        <img src="/images/cafe dog.png" alt="Dokumentasi Kafe Surabaya" loading="lazy">
                     </div>
-                </div>
-            </div>
-            @endforeach
+                    <div class="portfolio-body">
+                        <h3>Desain Kafe & Resto Modern</h3>
+                        <p>Tata ruang komersial dengan alur sirkulasi efisien dan material industrial hangat.</p>
+                        <div class="portfolio-meta">
+                            <span>Luas: 280 m²</span>
+                            <span>Tahun: 2024</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="portfolio-item">
+                    <div class="portfolio-thumb">
+                        <span class="portfolio-category-pill">Fasilitas Publik</span>
+                        <img src="/images/int masjid.jpg" alt="Interior Masjid Surabaya" loading="lazy">
+                    </div>
+                    <div class="portfolio-body">
+                        <h3>Interior Masjid Darussalam</h3>
+                        <p>Perencanaan akustik ruang, pencahayaan alami, dan ornamen islami kontemporer.</p>
+                        <div class="portfolio-meta">
+                            <span>Luas: 450 m²</span>
+                            <span>Tahun: 2024</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="portfolio-item">
+                    <div class="portfolio-thumb">
+                        <span class="portfolio-category-pill">Residensial</span>
+                        <img src="/images/kontruksi baru.jpg" alt="Proyek Rumah Surabaya" loading="lazy">
+                    </div>
+                    <div class="portfolio-body">
+                        <h3>Konstruksi Rumah 2 Lantai</h3>
+                        <p>Pelaksanaan konstruksi hunian keluarga dengan struktur beton bertulang standar SNI.</p>
+                        <div class="portfolio-meta">
+                            <span>Luas: 220 m²</span>
+                            <span>Tahun: 2024</span>
+                        </div>
+                    </div>
+                </article>
+            @endif
+        </div>
+
+        <div class="text-center">
+            <a href="{{ route('portofolio') }}" class="btn-hero-primary" style="background: var(--primary); color: #ffffff;">
+                <i class="fas fa-images me-1" aria-hidden="true"></i> Buka Seluruh Galeri Portofolio
+            </a>
         </div>
     </div>
 </section>
 
-{{-- ===== CTA ===== --}}
-<section class="cta-section">
-    <div class="container">
-        <div class="cta-card" data-aos="zoom-in">
-            <h2>Siap Mulai Proyek<br><span>Impian Anda?</span></h2>
-            <p>Konsultasikan kebutuhan Anda sekarang. Tim kami siap memberikan solusi terbaik dengan estimasi biaya gratis.</p>
-            <div class="cta-actions">
-                <a href="{{ route('kontak') }}" class="btn-gold">
-                    <i class="fas fa-phone-alt"></i> Hubungi Sekarang
-                </a>
-                <a href="https://wa.me/6281331135822?text=Halo%20BangunImpian%2C%20saya%20ingin%20konsultasi%20gratis%20mengenai%20proyek%20bangunan%20saya."
-                   target="_blank" class="btn-outline-white">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
+<!-- Practical Work Process Section -->
+<section class="process-section" aria-labelledby="process-heading">
+    <div class="content-container">
+        <div class="section-header-block">
+            <span class="section-tag">Tahapan Kerja</span>
+            <h2 id="process-heading" class="section-title">Alur Pengerjaan Transparan dan Terarah</h2>
+            <p class="section-desc">Setiap langkah terdokumentasi rapi agar Anda selalu mengetahui perkembangan fisik maupun anggaran proyek.</p>
+        </div>
+
+        <div class="process-steps-grid">
+            <div class="step-box">
+                <div class="step-number" aria-hidden="true">01</div>
+                <h3>Konsultasi & Survey</h3>
+                <p>Diskusi kebutuhan ruang, target anggaran, dan inspeksi langsung ukuran lahan eksisting di Surabaya.</p>
+            </div>
+
+            <div class="step-box">
+                <div class="step-number" aria-hidden="true">02</div>
+                <h3>Konsep & RAB Rinci</h3>
+                <p>Penyusunan denah arsitektur, visual 3D, serta rincian kebutuhan material dan biaya terperinci.</p>
+            </div>
+
+            <div class="step-box">
+                <div class="step-number" aria-hidden="true">03</div>
+                <h3>Kontrak & Pembangunan</h3>
+                <p>Penandatanganan SPK resmi, pengadaan material pilihan, dan pengerjaan tukang dengan mandor tetap.</p>
+            </div>
+
+            <div class="step-box">
+                <div class="step-number" aria-hidden="true">04</div>
+                <h3>Serah Terima & Garansi</h3>
+                <p>Pemeriksaan checklist bersama pemilik, serah terima kunci, dan berlakunya masa jaminan pemeliharaan.</p>
             </div>
         </div>
     </div>
 </section>
 
+<!-- Consultation CTA Banner -->
+<section class="consultation-cta-banner" aria-label="Ajak Konsultasi">
+    <div class="content-container">
+        <div class="cta-inner-card">
+            <h2>Mulai Rencanakan Bangunan Anda <span>Bersama Kami</span></h2>
+            <p>
+                Ceritakan kebutuhan lahan atau rencana renovasi bangunan Anda. Tim teknis BangunImpian siap membantu perhitungan awal dan survey lokasi.
+            </p>
+            <div class="cta-buttons-wrap">
+                <a href="{{ route('kontak') }}" class="btn-hero-primary">
+                    <i class="fas fa-envelope-open-text me-1" aria-hidden="true"></i>
+                    Kirim Formulir Konsultasi
+                </a>
+                <a href="https://wa.me/6285733867375?text=Halo%20BangunImpian,%20saya%20ingin%20berkonsultasi%20mengenai%20rencana%20proyek%20bangunan%20saya."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-hero-secondary">
+                    <i class="fab fa-whatsapp me-1" aria-hidden="true"></i>
+                    Chat WhatsApp (+62 857 3386 7375)
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 @endsection
 
 @section('extra-js')
 <script>
-    // Portfolio filter
-    function filterPF(btn, cat) {
-        document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    /* =======================================================
+       1. REALTIME CONSTRUCTION COST ESTIMATOR SCRIPT
+       ======================================================= */
+    (function() {
+        const typeBtns = document.querySelectorAll('.calc-type-btn');
+        const tierBtns = document.querySelectorAll('.calc-tier-btn');
+        const areaSlider = document.getElementById('calcAreaInput');
+        const areaDisplay = document.getElementById('calcAreaDisplay');
+        const priceDisplay = document.getElementById('calcPriceDisplay');
+        const typeDisplay = document.getElementById('calcProjectTypeDisplay');
+        const areaBreakdown = document.getElementById('calcBreakdownArea');
+        const tierDisplay = document.getElementById('calcTierDisplay');
+        const rateDisplay = document.getElementById('calcRatePerM2');
+        const durationDisplay = document.getElementById('calcDurationDisplay');
+        const waBtn = document.getElementById('calcWhatsAppBtn');
 
-        document.querySelectorAll('.pf-item').forEach(item => {
-            if (cat === 'semua' || item.dataset.cat === cat) {
-                item.style.display = '';
-            } else {
-                item.style.display = 'none';
+        let selectedTypeBtn = document.querySelector('.calc-type-btn.is-active') || typeBtns[0];
+        let selectedTier = 'mid'; // std, mid, lux
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function updateCalculator() {
+            if (!areaSlider || !selectedTypeBtn) return;
+
+            const area = parseInt(areaSlider.value, 10);
+            const typeName = selectedTypeBtn.querySelector('strong').textContent.trim();
+            const duration = selectedTypeBtn.getAttribute('data-duration');
+
+            let rate = parseInt(selectedTypeBtn.getAttribute('data-rate-mid'), 10);
+            let tierName = 'Menengah Favorit';
+
+            if (selectedTier === 'std') {
+                rate = parseInt(selectedTypeBtn.getAttribute('data-rate-std'), 10);
+                tierName = 'Standar SNI';
+            } else if (selectedTier === 'lux') {
+                rate = parseInt(selectedTypeBtn.getAttribute('data-rate-lux'), 10);
+                tierName = 'Mewah Eksklusif';
+            }
+
+            const totalPrice = area * rate;
+
+            // Update UI elements
+            areaDisplay.textContent = area;
+            areaBreakdown.textContent = area + ' m²';
+            typeDisplay.textContent = typeName;
+            tierDisplay.textContent = tierName;
+            rateDisplay.textContent = formatRupiah(rate) + ' / m²';
+            priceDisplay.textContent = formatRupiah(totalPrice);
+            durationDisplay.textContent = duration + ' Bulan';
+
+            // Generate WhatsApp Consultation Text
+            const waText = encodeURIComponent(
+                `Halo BangunImpian Surabaya, saya telah melakukan simulasi biaya bangun di website:\n\n` +
+                `*Rincian Simulasi:*\n` +
+                `- Jenis Proyek: ${typeName}\n` +
+                `- Rencana Luas: ${area} m²\n` +
+                `- Spesifikasi: ${tierName}\n` +
+                `- Estimasi Biaya: ${formatRupiah(totalPrice)}\n` +
+                `- Perkiraan Waktu: ${duration} Bulan\n\n` +
+                `Saya ingin konsultasi lebih lanjut dan jadwal survey gratis.`
+            );
+
+            waBtn.href = `https://wa.me/6285733867375?text=${waText}`;
+        }
+
+        typeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                typeBtns.forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                selectedTypeBtn = btn;
+                updateCalculator();
+            });
+        });
+
+        tierBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tierBtns.forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                selectedTier = btn.getAttribute('data-tier');
+                updateCalculator();
+            });
+        });
+
+        if (areaSlider) {
+            areaSlider.addEventListener('input', updateCalculator);
+        }
+
+        // Run once on load
+        updateCalculator();
+    })();
+
+    /* =======================================================
+       2. BEFORE & AFTER RENOVATION SLIDER SCRIPT
+       ======================================================= */
+    (function() {
+        const slider = document.getElementById('baSlider');
+        const afterWrap = document.getElementById('baAfterWrap');
+        const divider = document.getElementById('baDivider');
+
+        if (!slider || !afterWrap || !divider) return;
+
+        let isDragging = false;
+
+        function setSliderPosition(percentage) {
+            const clamped = Math.max(0, Math.min(100, percentage));
+            afterWrap.style.width = clamped + '%';
+            divider.style.left = clamped + '%';
+            divider.setAttribute('aria-valuenow', Math.round(clamped));
+        }
+
+        function onMove(clientX) {
+            const rect = slider.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const percentage = (x / rect.width) * 100;
+            setSliderPosition(percentage);
+        }
+
+        // Mouse Events
+        divider.addEventListener('mousedown', () => { isDragging = true; });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            onMove(e.clientX);
+        });
+
+        // Touch Events
+        divider.addEventListener('touchstart', () => { isDragging = true; }, { passive: true });
+        window.addEventListener('touchend', () => { isDragging = false; });
+        slider.addEventListener('touchmove', (e) => {
+            if (!isDragging || !e.touches[0]) return;
+            onMove(e.touches[0].clientX);
+        }, { passive: true });
+
+        // Keyboard Accessibility (ArrowLeft & ArrowRight)
+        divider.addEventListener('keydown', (e) => {
+            let current = parseFloat(divider.style.left) || 50;
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                setSliderPosition(current - 5);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                setSliderPosition(current + 5);
             }
         });
-    }
-
-    // Counter animation
-    const counters = document.querySelectorAll('.stat-num');
-    const animateCounter = (el) => {
-        const target = parseFloat(el.textContent);
-        const suffix = el.textContent.replace(/[\d.]/g, '');
-        let current = 0;
-        const duration = 1800;
-        const step = target / (duration / 16);
-        const timer = setInterval(() => {
-            current = Math.min(current + step, target);
-            el.textContent = (Number.isInteger(target) ? Math.floor(current) : current.toFixed(0)) + suffix;
-            if (current >= target) clearInterval(timer);
-        }, 16);
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    counters.forEach(c => observer.observe(c));
+    })();
 </script>
 @endsection

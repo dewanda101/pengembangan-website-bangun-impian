@@ -1,250 +1,314 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - BangunImpian</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2a5f7f;
-            --accent: #e67e22;
-            --light: #f8f9fa;
-        }
-        body {
-            background-color: var(--light);
-            font-family: 'Poppins', sans-serif;
-        }
-        .sidebar {
-            background: var(--primary);
-            min-height: 100vh;
-            color: white;
-            padding: 2rem 0;
-        }
-        .sidebar a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            padding: 1rem 2rem;
-            display: block;
-            border-left: 4px solid transparent;
-            transition: all 0.3s ease;
-        }
-        .sidebar a:hover,
-        .sidebar a.active {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: white;
-            border-left-color: var(--accent);
-        }
-        .sidebar .logo {
-            text-align: center;
-            margin-bottom: 2rem;
-            font-weight: 700;
-            font-size: 1.3rem;
-        }
-        .main-content {
-            padding: 2rem;
-        }
-        .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-        .stat-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-        .stat-card h5 {
-            color: var(--primary);
-            font-weight: 700;
-            margin-top: 1rem;
-        }
-        .stat-card .number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-        .navbar-admin {
-            background: white;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-        .navbar-admin h2 {
-            color: var(--primary);
-            font-weight: 700;
-            margin: 0;
-        }
-    </style>
-</head>
-<body>
-    <div class="d-flex">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="logo">
-                <i class="fas fa-building"></i> ADMIN
-            </div>
-            <a href="{{ route('admin.dashboard') }}" class="active">
-                <i class="fas fa-dashboard"></i> Dashboard
-            </a>
-            <a href="{{ route('admin.kontak.index') }}">
-                <i class="fas fa-envelope"></i> Pesan Kontak
-            </a>
-            <a href="{{ route('admin.portfolio.index') }}">
-                <i class="fas fa-images"></i> Portfolio
-            </a>
-            <a href="{{ route('admin.layanan.index') }}">
-                <i class="fas fa-cogs"></i> Layanan
-            </a>
-            <hr style="border-color: rgba(255, 255, 255, 0.2); margin: 2rem 0;">
-            <a href="{{ route('home') }}" style="color: var(--accent);">
-                <i class="fas fa-external-link-alt"></i> Kembali ke Website
-            </a>
-        </div>
+@extends('layouts.admin')
 
-        <!-- Main Content -->
-        <div class="flex-grow-1">
-            <div class="navbar-admin">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h2>Dashboard Admin BangunImpian</h2>
-                    <div>
-                        <span style="color: #666; margin-right: 2rem;">
-                            <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
-                        </span>
-                        <form action="{{ route('admin.logout') }}" method="POST" style="display: inline;">
-                            @csrf
-                            <button type="submit" class="btn btn-sm btn-outline-danger">
-                                <i class="fas fa-sign-out-alt"></i> Logout
-                            </button>
-                        </form>
-                    </div>
+@section('title', 'Dashboard Ringkasan')
+@section('page_title', 'Ringkasan Dashboard')
+
+@section('content')
+<div class="row g-4 mb-4">
+    <!-- Stat 1: Pesan Masuk -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-card h-100 p-3 p-md-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted fw-semibold small text-uppercase">Pesan Masuk</span>
+                <div class="p-2 rounded-3 bg-primary bg-opacity-10 text-primary">
+                    <i class="fas fa-inbox fa-lg" aria-hidden="true"></i>
                 </div>
             </div>
-
-            <div class="main-content">
-                <!-- NEW MESSAGE NOTIFICATION -->
-                @php
-                    $newMessages = \App\Models\Kontak::where('status', 'baru')->count();
-                @endphp
-                @if($newMessages > 0)
-                    <div style="background: linear-gradient(135deg, #fff3cd 0%, #fff8e1 100%); border: 2px solid #ffc107; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(255, 193, 7, 0.2);">
-                        <div>
-                            <h5 style="color: #856404; margin: 0 0 0.5rem 0; font-weight: 700;">
-                                <i class="fas fa-bell"></i> Notifikasi Pesanan Baru!
-                            </h5>
-                            <p style="color: #856404; margin: 0; font-size: 1rem;">
-                                Ada <strong>{{ $newMessages }} pesan baru</strong> yang menunggu untuk direspons. Segera tinjau dan hubungi pelanggan!
-                            </p>
-                        </div>
-                        <a href="{{ route('admin.kontak.index') }}" class="btn btn-warning" style="white-space: nowrap; margin-left: 1rem;">
-                            Lihat Pesanan <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
+            <div class="d-flex align-items-baseline gap-2">
+                <h3 class="fs-2 fw-bold mb-0 text-dark">{{ \App\Models\Kontak::count() }}</h3>
+                @php $unread = \App\Models\Kontak::where('status', 'baru')->count(); @endphp
+                @if($unread > 0)
+                    <span class="badge bg-danger rounded-pill">{{ $unread }} Belum Dibaca</span>
+                @else
+                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill">Semua Terbaca</span>
                 @endif
-
-                <div class="row mb-4">
-                    <div class="col-md-3">
-                        <div class="stat-card" onclick="location.href='{{ route('admin.kontak.index') }}'" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
-                            <i class="fas fa-envelope" style="font-size: 2.5rem; color: var(--primary);"></i>
-                            <div class="number">{{ \App\Models\Kontak::count() }}</div>
-                            <h5>Pesan Kontak</h5>
-                            <small style="color: #ff6b6b;">{{ $newMessages }} baru</small>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="stat-card" onclick="location.href='{{ route('admin.portfolio.index') }}'" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
-                            <i class="fas fa-images" style="font-size: 2.5rem; color: var(--accent);"></i>
-                            <div class="number">{{ \App\Models\Portfolio::count() }}</div>
-                            <h5>Portfolio</h5>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="stat-card" onclick="location.href='{{ route('admin.layanan.index') }}'" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
-                            <i class="fas fa-cogs" style="font-size: 2.5rem; color: #27ae60;"></i>
-                            <div class="number">{{ \App\Models\Layanan::count() }}</div>
-                            <h5>Layanan</h5>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="stat-card" onclick="location.href='{{ route('admin.kontak.index') }}'" style="cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
-                            <i class="fas fa-check-circle" style="font-size: 2.5rem; color: #27ae60;"></i>
-                            <div class="number">{{ \App\Models\Kontak::where('status', 'selesai')->count() }}</div>
-                            <h5>Pesan Selesai</h5>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-8">
-                        <div class="card p-4">
-                            <h5 class="mb-3" style="color: var(--primary); font-weight: 700;">
-                                <i class="fas fa-inbox"></i> Pesan Kontak Terbaru
-                            </h5>
-                            <div style="max-height: 500px; overflow-y: auto;">
-                                @forelse(\App\Models\Kontak::latest()->take(10)->get() as $kontak)
-                                    <div style="padding: 1.2rem; border-bottom: 1px solid #eee; border-left: 4px solid {{ $kontak->status === 'baru' ? '#ff6b6b' : ($kontak->status === 'dibaca' ? '#95a5a6' : '#27ae60') }};">
-                                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
-                                            <div style="flex: 1;">
-                                                <strong style="color: var(--primary); font-size: 1.05rem;">{{ $kontak->nama }}</strong>
-                                                @if($kontak->status === 'baru')
-                                                    <span style="background: #ff6b6b; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: 0.5rem;">BARU</span>
-                                                @endif
-                                            </div>
-                                            <span style="font-size: 0.85rem; color: #999; white-space: nowrap;">{{ $kontak->created_at->diffForHumans() }}</span>
-                                        </div>
-                                        <small style="color: #666; display: block; margin-bottom: 0.5rem;">
-                                            <i class="fas fa-phone"></i> {{ $kontak->telepon }}
-                                        </small>
-                                        <small style="color: #888;">{{ substr($kontak->pesan, 0, 80) }}{{ strlen($kontak->pesan) > 80 ? '...' : '' }}</small>
-                                        <div style="margin-top: 0.8rem;">
-                                            <a href="{{ route('admin.kontak.show', $kontak) }}" class="btn btn-sm btn-outline-primary" style="font-size: 0.85rem;">
-                                                <i class="fas fa-eye"></i> Lihat Detail
-                                            </a>
-                                        </div>
-                                    </div>
-                                @empty
-                                    <p style="color: #999; text-align: center; padding: 2rem;">Belum ada pesan</p>
-                                @endforelse
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4">
-                        <div class="card p-4 mb-3">
-                            <h5 class="mb-3" style="color: var(--primary); font-weight: 700;">
-                                <i class="fas fa-keyboard"></i> Quick Actions
-                            </h5>
-                            <div class="d-grid gap-2">
-                                <a href="{{ route('admin.kontak.index') }}" class="btn btn-primary">
-                                    <i class="fas fa-envelope"></i> Kelola Pesan
-                                </a>
-                                <a href="{{ route('admin.portfolio.create') }}" class="btn btn-outline-primary">
-                                    <i class="fas fa-plus-circle"></i> Tambah Portfolio
-                                </a>
-                                <a href="{{ route('admin.layanan.create') }}" class="btn btn-outline-primary">
-                                    <i class="fas fa-plus-circle"></i> Tambah Layanan
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="card p-4" style="background: linear-gradient(135deg, var(--primary) 0%, #1e4556 100%); color: white; border: none;">
-                            <h5 class="mb-2" style="font-weight: 700;">
-                                <i class="fas fa-info-circle"></i> Info
-                            </h5>
-                            <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;">
-                                Jangan lupa untuk merespons setiap pesan pelanggan dalam waktu maksimal 24 jam. Tingkatkan kepuasan pelanggan dengan respons cepat!
-                            </p>
-                        </div>
-                    </div>
-                </div>
+            </div>
+            <div class="mt-3 pt-2 border-top">
+                <a href="{{ route('admin.kontak.index') }}" class="small fw-semibold text-decoration-none text-primary d-inline-flex align-items-center gap-1">
+                    Buka Kotak Masuk <i class="fas fa-chevron-right fa-xs" aria-hidden="true"></i>
+                </a>
             </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <!-- Stat 2: Portofolio -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-card h-100 p-3 p-md-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted fw-semibold small text-uppercase">Proyek Portofolio</span>
+                <div class="p-2 rounded-3 bg-warning bg-opacity-10 text-warning">
+                    <i class="fas fa-city fa-lg" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-baseline gap-2">
+                <h3 class="fs-2 fw-bold mb-0 text-dark">{{ \App\Models\Portfolio::count() }}</h3>
+                <span class="text-muted small">Karya Konstruksi</span>
+            </div>
+            <div class="mt-3 pt-2 border-top">
+                <a href="{{ route('admin.portfolio.index') }}" class="small fw-semibold text-decoration-none text-primary d-inline-flex align-items-center gap-1">
+                    Kelola Portofolio <i class="fas fa-chevron-right fa-xs" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat 3: Layanan -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-card h-100 p-3 p-md-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted fw-semibold small text-uppercase">Layanan Konstruksi</span>
+                <div class="p-2 rounded-3 bg-success bg-opacity-10 text-success">
+                    <i class="fas fa-layer-group fa-lg" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-baseline gap-2">
+                <h3 class="fs-2 fw-bold mb-0 text-dark">{{ \App\Models\Layanan::count() }}</h3>
+                <span class="text-muted small">Paket Tersedia</span>
+            </div>
+            <div class="mt-3 pt-2 border-top">
+                <a href="{{ route('admin.layanan.index') }}" class="small fw-semibold text-decoration-none text-primary d-inline-flex align-items-center gap-1">
+                    Kelola Layanan <i class="fas fa-chevron-right fa-xs" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat 4: Transaksi Pesanan & Omzet -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-card h-100 p-3 p-md-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted fw-semibold small text-uppercase">Transaksi Pesanan</span>
+                <div class="p-2 rounded-3 bg-info bg-opacity-10 text-info">
+                    <i class="fas fa-file-invoice-dollar fa-lg" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-baseline gap-2">
+                <h3 class="fs-2 fw-bold mb-0 text-dark">{{ \App\Models\Pesanan::count() }}</h3>
+                @php $pendingTx = \App\Models\Pesanan::where('status', 'menunggu_verifikasi')->count(); @endphp
+                @if($pendingTx > 0)
+                    <span class="badge bg-warning text-dark rounded-pill">{{ $pendingTx }} Verifikasi</span>
+                @else
+                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill">Terkendali</span>
+                @endif
+            </div>
+            <div class="mt-3 pt-2 border-top">
+                <a href="{{ route('admin.pesanan.index') }}" class="small fw-semibold text-decoration-none text-primary d-inline-flex align-items-center gap-1">
+                    Kelola Transaksi <i class="fas fa-chevron-right fa-xs" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Orders Table -->
+    <div class="col-12">
+        <div class="admin-card mb-4">
+            <div class="admin-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h2>
+                    <i class="fas fa-receipt me-2" aria-hidden="true"></i>
+                    Transaksi Pesanan Proyek Terbaru
+                </h2>
+                <div>
+                    <a href="{{ route('admin.pesanan.index') }}" class="btn btn-sm btn-outline-primary">
+                        Lihat Seluruh Transaksi <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="admin-card-body p-0">
+                @php
+                    $latestOrders = \App\Models\Pesanan::with(['details', 'pembayarans'])->latest()->take(5)->get();
+                @endphp
+
+                @if($latestOrders->isEmpty())
+                    <div class="text-center py-4">
+                        <i class="fas fa-file-invoice fa-2x text-muted mb-2 opacity-50" aria-hidden="true"></i>
+                        <p class="small text-muted mb-0">Belum ada transaksi pesanan yang masuk.</p>
+                    </div>
+                @else
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="ps-4">Kode Transaksi</th>
+                                    <th scope="col">Klien & Lokasi</th>
+                                    <th scope="col">Rincian Paket</th>
+                                    <th scope="col">Total Biaya</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="text-end pe-4">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($latestOrders as $order)
+                                    <tr>
+                                        <td class="ps-4 font-monospace fw-bold text-primary">
+                                            {{ $order->kode_pesanan }}
+                                            <div class="small text-muted fw-normal">{{ $order->created_at->diffForHumans() }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">{{ $order->nama_klien }}</div>
+                                            <small class="text-muted text-truncate d-inline-block" style="max-width:200px;">{{ $order->alamat_proyek }}</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">{{ $order->details->count() }} Item Pekerjaan</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold">Rp {{ number_format($order->total_biaya, 0, ',', '.') }}</div>
+                                        </td>
+                                        <td>
+                                            @if($order->status == 'menunggu_verifikasi')
+                                                <span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>Verifikasi</span>
+                                            @elseif($order->status == 'dalam_pengerjaan')
+                                                <span class="badge bg-info text-dark">Dalam Proyek</span>
+                                            @elseif($order->status == 'selesai')
+                                                <span class="badge bg-success">Selesai</span>
+                                            @else
+                                                <span class="badge bg-secondary">{{ $order->status_label }}</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <a href="{{ route('admin.pesanan.show', $order->id) }}" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye me-1"></i> Rincian
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+    <!-- Recent Messages Table -->
+    <div class="col-lg-8">
+        <div class="admin-card mb-4">
+            <div class="admin-card-header flex-wrap gap-2">
+                <h2>
+                    <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+                    Pesan Kontak Terbaru
+                </h2>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('admin.kontak.export') }}" class="btn btn-sm btn-outline-success">
+                        <i class="fas fa-file-excel me-1" aria-hidden="true"></i> Ekspor CSV
+                    </a>
+                    <a href="{{ route('admin.kontak.index') }}" class="btn btn-sm btn-outline-secondary">
+                        Lihat Semua
+                    </a>
+                </div>
+            </div>
+
+            <div class="admin-card-body p-0">
+                @php
+                    $latestKontaks = \App\Models\Kontak::latest()->take(6)->get();
+                @endphp
+
+                @if($latestKontaks->isEmpty())
+                    <div class="text-center py-5">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3 opacity-50" aria-hidden="true"></i>
+                        <h4 class="h6 text-muted mb-1">Belum Ada Pesan Kontak Masuk</h4>
+                        <p class="small text-muted mb-0">Semua pesan dari formulir kontak website akan muncul di sini.</p>
+                    </div>
+                @else
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="ps-4">Pengirim</th>
+                                    <th scope="col">Jenis Proyek</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Waktu Masuk</th>
+                                    <th scope="col" class="text-end pe-4">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($latestKontaks as $kontak)
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold text-dark">{{ $kontak->nama }}</div>
+                                            <small class="text-muted"><i class="fas fa-phone fa-xs me-1" aria-hidden="true"></i>{{ $kontak->telepon }}</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">{{ $kontak->jenis_proyek }}</span>
+                                        </td>
+                                        <td>
+                                            @if($kontak->status === 'baru')
+                                                <span class="badge bg-danger">Baru</span>
+                                            @elseif($kontak->status === 'dibaca')
+                                                <span class="badge bg-secondary">Dibaca</span>
+                                            @else
+                                                <span class="badge bg-success">Dibalas</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">{{ $kontak->created_at->diffForHumans() }}</small>
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <a href="{{ route('admin.kontak.show', $kontak) }}"
+                                               class="btn btn-sm btn-outline-primary"
+                                               aria-label="Buka rincian pesan dari {{ $kontak->nama }}">
+                                                <i class="fas fa-eye me-1" aria-hidden="true"></i> Buka
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions & Guidelines -->
+    <div class="col-lg-4">
+        <!-- Quick Actions Card -->
+        <div class="admin-card mb-4">
+            <div class="admin-card-header">
+                <h2>
+                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                    Aksi Cepat
+                </h2>
+            </div>
+            <div class="admin-card-body d-flex flex-column gap-2">
+                <a href="{{ route('admin.portfolio.create') }}" class="btn btn-brand justify-content-between">
+                    <span><i class="fas fa-plus-circle me-2" aria-hidden="true"></i>Tambah Portofolio Proyek</span>
+                    <i class="fas fa-chevron-right fa-xs" aria-hidden="true"></i>
+                </a>
+
+                <a href="{{ route('admin.layanan.create') }}" class="btn btn-outline-primary justify-content-between">
+                    <span><i class="fas fa-plus-circle me-2" aria-hidden="true"></i>Tambah Layanan Baru</span>
+                    <i class="fas fa-chevron-right fa-xs" aria-hidden="true"></i>
+                </a>
+
+                <a href="{{ route('admin.kontak.index') }}" class="btn btn-outline-secondary justify-content-between">
+                    <span><i class="fas fa-envelope-open me-2" aria-hidden="true"></i>Semua Pesan Masuk</span>
+                    <i class="fas fa-chevron-right fa-xs" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Operating Guide Card -->
+        <div class="admin-card" style="border-left: 4px solid var(--accent);">
+            <div class="admin-card-header">
+                <h2>
+                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                    Petunjuk Operasional
+                </h2>
+            </div>
+            <div class="admin-card-body">
+                <p class="small text-muted mb-3" style="line-height: 1.6;">
+                    Pastikan setiap formulir kontak pelanggan direspons secara aktif melalui telepon atau WhatsApp resmi dalam waktu maksimal 24 jam kerja.
+                </p>
+                <div class="p-3 bg-light rounded-3">
+                    <div class="small fw-bold text-dark mb-1">Hotline Resmi BangunImpian:</div>
+                    <div class="text-primary fw-semibold small mb-1"><i class="fas fa-phone me-1" aria-hidden="true"></i>+62 857 3386 7375</div>
+                    <div class="text-muted small"><i class="fas fa-map-marker-alt me-1" aria-hidden="true"></i>Jl. Pakis 2 No 16, Surabaya</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

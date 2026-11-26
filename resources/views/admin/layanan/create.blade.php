@@ -1,92 +1,103 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Layanan - Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2a5f7f;
-            --accent: #e67e22;
-        }
-        body { background-color: #f8f9fa; font-family: 'Poppins', sans-serif; }
-        .sidebar { background: var(--primary); min-height: 100vh; color: white; padding: 2rem 0; width: 250px; }
-        .sidebar a { color: rgba(255,255,255,0.8); text-decoration: none; padding: 1rem 2rem; display: block; border-left: 4px solid transparent; }
-        .sidebar a:hover, .sidebar a.active { background-color: rgba(255,255,255,0.1); color: white; border-left-color: var(--accent); }
-        .sidebar .logo { text-align: center; margin-bottom: 2rem; font-weight: 700; font-size: 1.3rem; }
-        .navbar-admin { background: white; padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; border-radius: 8px; }
-        .navbar-admin h2 { color: var(--primary); font-weight: 700; margin: 0; }
-        .form-label { color: var(--primary); font-weight: 600; }
-        .card { border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    </style>
-</head>
-<body>
-    <div class="d-flex">
-        <div class="sidebar">
-            <div class="logo"><i class="fas fa-building"></i> ADMIN</div>
-            <a href="{{ route('admin.dashboard') }}"><i class="fas fa-dashboard"></i> Dashboard</a>
-            <a href="{{ route('admin.kontak.index') }}"><i class="fas fa-envelope"></i> Pesan Kontak</a>
-            <a href="{{ route('admin.portfolio.index') }}"><i class="fas fa-images"></i> Portfolio</a>
-            <a href="{{ route('admin.layanan.index') }}" class="active"><i class="fas fa-cogs"></i> Layanan</a>
-            <hr style="border-color: rgba(255,255,255,0.2); margin: 2rem 0;">
-            <a href="{{ route('home') }}" style="color: var(--accent);"><i class="fas fa-external-link-alt"></i> Kembali</a>
-        </div>
+@extends('layouts.admin')
 
-        <div class="flex-grow-1">
-            <div class="navbar-admin" style="padding: 1rem 2rem; margin: 2rem 2rem 2rem 2rem;">
-                <h2>Tambah Layanan</h2>
+@section('title', 'Tambah Layanan Baru')
+@section('page_title', 'Tambah Layanan')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2>
+                    <i class="fas fa-plus-circle me-2" aria-hidden="true"></i>
+                    Tambah Paket Layanan Baru
+                </h2>
+                <a href="{{ route('admin.layanan.index') }}" class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1" aria-hidden="true"></i> Kembali
+                </a>
             </div>
 
-            <div style="padding: 2rem;">
-                <div class="card p-4" style="max-width: 700px;">
-                    <form action="{{ route('admin.layanan.store') }}" method="POST">
-                        @csrf
-                        <div class="mb-3">
-                            <label class="form-label">Judul Layanan *</label>
-                            <input type="text" name="judul" class="form-control @error('judul') is-invalid @enderror" value="{{ old('judul') }}" required>
-                            @error('judul') <span class="invalid-feedback">{{ $message }}</span> @enderror
+            <div class="admin-card-body">
+                <form method="POST" action="{{ route('admin.layanan.store') }}">
+                    @csrf
+
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label for="judul" class="form-label fw-semibold">Nama Layanan <span class="text-danger">*</span></label>
+                            <input type="text"
+                                   class="form-control @error('judul') is-invalid @enderror"
+                                   id="judul"
+                                   name="judul"
+                                   value="{{ old('judul') }}"
+                                   placeholder="Contoh: Desain Arsitektur & Perencanaan Struktur"
+                                   required>
+                            @error('judul') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Deskripsi *</label>
-                            <textarea name="deskripsi" class="form-control @error('deskripsi') is-invalid @enderror" rows="4" required>{{ old('deskripsi') }}</textarea>
-                            @error('deskripsi') <span class="invalid-feedback">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Fitur 1 *</label>
-                            <input type="text" name="fitur_1" class="form-control @error('fitur_1') is-invalid @enderror" value="{{ old('fitur_1') }}" required>
-                            @error('fitur_1') <span class="invalid-feedback">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Fitur 2 *</label>
-                            <input type="text" name="fitur_2" class="form-control @error('fitur_2') is-invalid @enderror" value="{{ old('fitur_2') }}" required>
-                            @error('fitur_2') <span class="invalid-feedback">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Fitur 3 *</label>
-                            <input type="text" name="fitur_3" class="form-control @error('fitur_3') is-invalid @enderror" value="{{ old('fitur_3') }}" required>
-                            @error('fitur_3') <span class="invalid-feedback">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Warna Icon</label>
-                            <select name="icon_color" class="form-select @error('icon_color') is-invalid @enderror" required>
-                                @foreach($colors as $value => $label)
-                                    <option value="{{ $value }}" {{ old('icon_color', 'var(--primary)') == $value ? 'selected' : '' }}>{{ $label }}</option>
+
+                        <div class="col-md-4">
+                            <label for="icon_color" class="form-label fw-semibold">Warna Aksen <span class="text-danger">*</span></label>
+                            <select class="form-select @error('icon_color') is-invalid @enderror" id="icon_color" name="icon_color" required>
+                                @foreach($colors as $val => $label)
+                                    <option value="{{ $val }}" {{ old('icon_color') === $val ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>
-                            @error('icon_color') <span class="invalid-feedback">{{ $message }}</span> @enderror
+                            @error('icon_color') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
-                            <a href="{{ route('admin.layanan.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Kembali</a>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi Layanan <span class="text-danger">*</span></label>
+                        <textarea class="form-control @error('deskripsi') is-invalid @enderror"
+                                  id="deskripsi"
+                                  name="deskripsi"
+                                  rows="4"
+                                  placeholder="Jelaskan cakupan pekerjaan, target klien, dan keunggulan teknis dari layanan ini..."
+                                  required>{{ old('deskripsi') }}</textarea>
+                        @error('deskripsi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold d-block">Tiga Fitur / Lingkup Kerja Utama <span class="text-danger">*</span></label>
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <input type="text"
+                                       class="form-control @error('fitur_1') is-invalid @enderror"
+                                       name="fitur_1"
+                                       value="{{ old('fitur_1') }}"
+                                       placeholder="Fitur 1: Gambar 3D & DED"
+                                       required>
+                                @error('fitur_1') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text"
+                                       class="form-control @error('fitur_2') is-invalid @enderror"
+                                       name="fitur_2"
+                                       value="{{ old('fitur_2') }}"
+                                       placeholder="Fitur 2: Rencana Anggaran Biaya (RAB)"
+                                       required>
+                                @error('fitur_2') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text"
+                                       class="form-control @error('fitur_3') is-invalid @enderror"
+                                       name="fitur_3"
+                                       value="{{ old('fitur_3') }}"
+                                       placeholder="Fitur 3: Pengawasan Berkala"
+                                       required>
+                                @error('fitur_3') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
                         </div>
-                    </form>
-                </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ route('admin.layanan.index') }}" class="btn btn-outline-secondary">Batal</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1" aria-hidden="true"></i> Simpan Layanan
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</div>
+@endsection

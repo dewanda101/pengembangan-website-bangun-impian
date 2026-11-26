@@ -29,8 +29,20 @@ wa-bot/session
 wa-bot/.wwebjs_auth
 wa-bot/.wwebjs_cache
 
-# Debug scripts
+# Debug & Deploy Scripts
 check_admin.php
+.env.deploy
+ftp_upload.ps1
+setup-bangun.ps1
+extract.php
+*.zip
+
+# Non-web files (Networking Assignment scripts & reports)
+capture_live_apps.py
+retake_ss4_ss5.py
+take_real_screenshots.py
+LAPORAN_PRAKTIKUM_13_TCP_UDP_DEWANDA.md
+Laporan_Praktikum_13_TCP_UDP_Dewanda_114.*
 
 # Old/duplicate bot folder
 whatsapp-bot/

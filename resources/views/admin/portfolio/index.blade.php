@@ -1,235 +1,185 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Portfolio')
+@section('title', 'Kelola Portofolio')
+@section('page_title', 'Galeri Portofolio Proyek')
 
 @section('content')
-@push('styles')
-<style>
-    /* ===== GLOBAL LOCK ===== */
-    body, html {
-        overflow-x: hidden;
-    }
+<div class="admin-card">
+    <div class="admin-card-header flex-wrap gap-2">
+        <h2>
+            <i class="fas fa-city me-2" aria-hidden="true"></i>
+            Daftar Portofolio Proyek BangunImpian
+        </h2>
+        <a href="{{ route('admin.portfolio.create') }}" class="btn btn-brand">
+            <i class="fas fa-plus-circle me-1" aria-hidden="true"></i> Tambah Proyek Baru
+        </a>
+    </div>
 
-    .container-fluid {
-        max-width: 100%;
-        overflow-x: hidden;
-    }
+    <!-- Live Search & Filter Bar -->
+    <div class="p-3 border-bottom bg-light d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-1 flex-wrap" role="group" aria-label="Filter kategori">
+            <button type="button" class="btn btn-sm btn-outline-dark active pf-cat-filter" data-cat="all">Semua</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary pf-cat-filter" data-cat="Residensial">Residensial</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary pf-cat-filter" data-cat="Komersial">Komersial</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary pf-cat-filter" data-cat="Renovasi">Renovasi</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary pf-cat-filter" data-cat="Fasilitas Publik">Fasilitas Publik</button>
+        </div>
 
-    /* ===== SIDEBAR ===== */
-    .admin-sidebar {
-        width: 240px;
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 100vh;
-        overflow-y: auto;
-        z-index: 1000;
-    }
+        <div class="input-group input-group-sm" style="max-width: 300px;">
+            <span class="input-group-text bg-white"><i class="fas fa-search text-muted" aria-hidden="true"></i></span>
+            <input type="search"
+                   id="pfSearchInput"
+                   class="form-control"
+                   placeholder="Cari proyek, judul, tahun..."
+                   aria-label="Cari portofolio secara langsung">
+        </div>
+    </div>
 
-    /* ===== MAIN CONTENT ===== */
-    .admin-main {
-        margin-left: 240px;
-        max-width: calc(100% - 240px);
-        padding: 24px;
-        overflow-x: hidden;
-    }
-
-    /* ===== CONTENT WRAPPER ===== */
-    .portfolio-wrapper {
-        background: #fff;
-        border-radius: 12px;
-        padding: 24px;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-        width: 100%;
-        overflow: hidden;
-    }
-
-    /* ===== CARD ===== */
-    .card {
-        max-width: 100%;
-    }
-
-    .card-img-top {
-        height: 180px;
-        object-fit: cover;
-    }
-
-    .card-title {
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: var(--primary);
-    }
-
-    .card-text {
-        font-size: 0.9rem;
-        color: #555;
-        line-height: 1.5;
-    }
-
-    .card-footer-custom {
-        border-top: 1px solid #eee;
-        padding-top: 10px;
-        margin-top: 12px;
-    }
-
-    /* ===== GRID FIX ===== */
-    .row {
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    /* ===== PAGINATION ===== */
-    .pagination .page-link {
-        min-width: 36px;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 6px;
-    }
-
-    .pagination .active .page-link {
-        background: var(--primary);
-        border-color: var(--primary);
-        color: #fff;
-    }
-
-    /* ===== MOBILE ===== */
-    @media (max-width: 768px) {
-        .admin-sidebar {
-            position: relative;
-            width: 100%;
-            height: auto;
-        }
-
-        .admin-main {
-            margin-left: 0;
-            max-width: 100%;
-            padding: 16px;
-        }
-    }
-</style>
-@endpush
-
-<div class="container-fluid">
-    <div class="row">
-        {{-- SIDEBAR --}}
-        <aside class="admin-sidebar d-none d-md-block">
-            <div class="text-white mb-4 text-center" style="font-weight:700; font-size:1.1rem;">
-                <i class="fas fa-building"></i> ADMIN
-            </div>
-            <nav class="nav flex-column">
-                <a class="nav-link text-white" href="{{ route('admin.dashboard') }}">
-                    <i class="fas fa-tachometer-alt me-2"></i> Dashboard
-                </a>
-                <a class="nav-link text-white" href="{{ route('admin.kontak.index') }}">
-                    <i class="fas fa-envelope me-2"></i> Pesan Kontak
-                </a>
-                <a class="nav-link text-white active" href="{{ route('admin.portfolio.index') }}">
-                    <i class="fas fa-images me-2"></i> Portfolio
-                </a>
-                <a class="nav-link text-white" href="{{ route('admin.layanan.index') }}">
-                    <i class="fas fa-cogs me-2"></i> Layanan
-                </a>
-                <hr style="border-color: rgba(255,255,255,0.15);">
-                <a class="nav-link" style="color:var(--accent);" href="{{ route('home') }}">
-                    <i class="fas fa-external-link-alt me-2"></i> Kembali ke Website
-                </a>
-            </nav>
-        </aside>
-
-        {{-- MAIN --}}
-        <main class="admin-main">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h1 class="h3 mb-0" style="font-weight:700;">Kelola Portfolio</h1>
-                    <small class="text-muted">
-                        Kelola konten proyek portofolio yang ditampilkan di website.
-                    </small>
-                </div>
+    <div class="admin-card-body p-0">
+        @if($portfolios->isEmpty())
+            <div class="text-center py-5">
+                <i class="fas fa-images fa-3x text-muted mb-3 opacity-50" aria-hidden="true"></i>
+                <h4 class="h6 text-muted mb-1">Belum Ada Proyek Portofolio</h4>
+                <p class="small text-muted mb-3">Tambahkan dokumentasi proyek arsitektur dan konstruksi pertama Anda.</p>
                 <a href="{{ route('admin.portfolio.create') }}" class="btn btn-primary">
-                    <i class="fas fa-plus me-1"></i> Tambah Portfolio
+                    <i class="fas fa-plus me-1" aria-hidden="true"></i> Tambah Proyek
                 </a>
             </div>
-
-            @if(session('success'))
-                <div class="alert alert-success">
-                    <i class="fas fa-check-circle me-2"></i>
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            <div class="portfolio-wrapper">
-                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                    @forelse($portfolios as $portfolio)
-                        <div class="col">
-                            <div class="card h-100 shadow-sm">
-                                {{-- GAMBAR --}}
-                                @if($portfolio->gambar)
-                                    <img src="{{ Storage::url($portfolio->gambar) }}"
-                                         class="card-img-top"
-                                         alt="{{ $portfolio->judul }}">
-                                @else
-                                    <div class="bg-light d-flex align-items-center justify-content-center"
-                                         style="height:180px;">
-                                        <i class="fas fa-image fa-2x text-muted"></i>
-                                    </div>
-                                @endif
-
-                                <div class="card-body d-flex flex-column">
-                                    <h5 class="card-title">{{ $portfolio->judul }}</h5>
-
-                                    <p class="text-muted mb-2" style="font-size:0.9rem;">
-                                        <strong>Kategori:</strong> {{ $portfolio->kategori }}
-                                        &nbsp;•&nbsp;
-                                        <strong>Tahun:</strong> {{ $portfolio->tahun }}
-                                    </p>
-
-                                    <p class="card-text text-truncate">
-                                        {{ $portfolio->deskripsi }}
-                                    </p>
-
-                                    <div class="card-footer-custom d-flex justify-content-between align-items-center mt-auto">
-                                        <span class="text-muted" style="font-size:0.9rem;">
-                                            Luas: {{ $portfolio->luas }}
-                                        </span>
-
-                                        <div class="btn-group">
-                                            <a href="{{ route('admin.portfolio.edit', $portfolio) }}"
-                                               class="btn btn-sm btn-outline-warning">
-                                                <i class="fas fa-edit"></i>
-                                            </a>
-                                            <form action="{{ route('admin.portfolio.destroy', $portfolio) }}"
-                                                  method="POST"
-                                                  onsubmit="return confirm('Yakin ingin menghapus portfolio ini?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button class="btn btn-sm btn-outline-danger">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
-                                            </form>
+        @else
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="portfolioTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" class="ps-4">No</th>
+                            <th scope="col">Visual</th>
+                            <th scope="col">Nama & Judul Proyek</th>
+                            <th scope="col">Kategori</th>
+                            <th scope="col">Spesifikasi (Luas / Tahun)</th>
+                            <th scope="col" class="text-end pe-4">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($portfolios as $index => $item)
+                            <tr class="pf-row"
+                                data-cat="{{ $item->kategori }}"
+                                data-search="{{ strtolower($item->nama_proyek . ' ' . $item->judul . ' ' . $item->kategori . ' ' . $item->tahun . ' ' . $item->luas) }}">
+                                <td class="ps-4 text-muted fw-semibold">{{ $portfolios->firstItem() + $index }}</td>
+                                <td style="width: 80px;">
+                                    @if($item->gambar)
+                                        <img src="{{ Storage::url($item->gambar) }}"
+                                             alt="{{ $item->nama_proyek }}"
+                                             class="rounded-2 border"
+                                             style="width: 64px; height: 48px; object-fit: cover;">
+                                    @else
+                                        <div class="rounded-2 border bg-light d-flex align-items-center justify-content-center text-muted"
+                                             style="width: 64px; height: 48px; font-size: 0.75rem;">
+                                            <i class="fas fa-image" aria-hidden="true"></i>
                                         </div>
+                                    @endif
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-dark">{{ $item->nama_proyek }}</div>
+                                    <div class="small text-muted text-truncate" style="max-width: 250px;">
+                                        {{ $item->judul }}
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    @empty
-                        <div class="col-12">
-                            <div class="text-center text-muted py-4">
-                                Belum ada portfolio.
-                            </div>
-                        </div>
-                    @endforelse
-                </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">{{ $item->kategori }}</span>
+                                </td>
+                                <td>
+                                    <div class="small text-dark"><i class="fas fa-ruler-combined fa-xs me-1 text-primary" aria-hidden="true"></i>{{ $item->luas }}</div>
+                                    <div class="small text-muted"><i class="fas fa-calendar fa-xs me-1" aria-hidden="true"></i>Tahun {{ $item->tahun }}</div>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="d-inline-flex gap-1">
+                                        <a href="{{ route('admin.portfolio.show', $item) }}"
+                                           class="btn btn-sm btn-outline-secondary"
+                                           title="Rincian proyek">
+                                            <i class="fas fa-eye" aria-hidden="true"></i>
+                                            <span class="sr-only">Rincian</span>
+                                        </a>
+
+                                        <a href="{{ route('admin.portfolio.edit', $item) }}"
+                                           class="btn btn-sm btn-outline-primary"
+                                           title="Edit proyek">
+                                            <i class="fas fa-pen-to-square" aria-hidden="true"></i>
+                                            <span class="sr-only">Edit</span>
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{{ route('admin.portfolio.destroy', $item) }}"
+                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus proyek {{ addslashes($item->nama_proyek) }}?');"
+                                              style="display: inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    title="Hapus proyek"
+                                                    aria-label="Hapus proyek {{ $item->nama_proyek }}">
+                                                <i class="fas fa-trash" aria-hidden="true"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
 
-            {{-- PAGINATION --}}
-            @if($portfolios->hasPages())
-                <div class="mt-4">
-                    {{ $portfolios->links() }}
-                </div>
-            @endif
-        </main>
+            <div class="p-3 border-top d-flex justify-content-center">
+                {{ $portfolios->links('pagination::bootstrap-5') }}
+            </div>
+        @endif
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    (function() {
+        const searchInput = document.getElementById('pfSearchInput');
+        const filterBtns = document.querySelectorAll('.pf-cat-filter');
+        const rows = document.querySelectorAll('.pf-row');
+
+        let currentCat = 'all';
+        let currentQuery = '';
+
+        function applyFilters() {
+            rows.forEach(row => {
+                const rowCat = row.getAttribute('data-cat');
+                const rowSearch = row.getAttribute('data-search') || '';
+
+                const matchesCat = (currentCat === 'all') || (rowCat === currentCat);
+                const matchesQuery = !currentQuery || rowSearch.includes(currentQuery);
+
+                if (matchesCat && matchesQuery) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                currentQuery = e.target.value.toLowerCase().trim();
+                applyFilters();
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'btn-outline-dark');
+                    b.classList.add('btn-outline-secondary');
+                });
+                btn.classList.add('active', 'btn-outline-dark');
+                btn.classList.remove('btn-outline-secondary');
+                currentCat = btn.getAttribute('data-cat');
+                applyFilters();
+            });
+        });
+    })();
+</script>
+@endpush

@@ -1,47 +1,85 @@
 @extends('layouts.admin')
 
-@section('title', 'Detail Portfolio')
+@section('title', 'Rincian Portofolio Proyek')
+@section('page_title', 'Rincian Portofolio')
 
 @section('content')
-<div class="container-fluid">
-    <div class="row">
-        <aside class="admin-sidebar d-none d-md-block">
-            <div class="text-white mb-4 text-center" style="font-weight:700; font-size:1.1rem;">
-                <i class="fas fa-building"></i> ADMIN
-            </div>
-            <nav class="nav flex-column">
-                <a class="nav-link text-white" href="{{ route('admin.dashboard') }}"> <i class="fas fa-tachometer-alt me-2"></i> Dashboard</a>
-                <a class="nav-link text-white" href="{{ route('admin.kontak.index') }}"> <i class="fas fa-envelope me-2"></i> Pesan Kontak</a>
-                <a class="nav-link text-white" href="{{ route('admin.portfolio.index') }}"> <i class="fas fa-images me-2"></i> Portfolio</a>
-                <a class="nav-link text-white" href="{{ route('admin.layanan.index') }}"> <i class="fas fa-cogs me-2"></i> Layanan</a>
-                <hr style="border-color: rgba(255,255,255,0.15);">
-                <a class="nav-link" style="color:var(--accent);" href="{{ route('home') }}"><i class="fas fa-external-link-alt me-2"></i> Kembali ke Website</a>
-            </nav>
-        </aside>
-
-        <main class="admin-main col ps-4">
-            <div class="container py-3">
-                <div class="row">
-                    <div class="col-lg-8 mx-auto">
-                        <div class="card shadow-sm">
-                            @if($portfolio->gambar)
-                                <img src="{{ Storage::url($portfolio->gambar) }}" class="card-img-top" style="object-fit:cover; max-height:360px;">
-                            @endif
-                            <div class="card-body">
-                                <h2 class="card-title">{{ $portfolio->judul }}</h2>
-                                <p class="card-text">{{ $portfolio->deskripsi }}</p>
-                                <ul>
-                                    <li><strong>Luas:</strong> {{ $portfolio->luas }}</li>
-                                    <li><strong>Tahun:</strong> {{ $portfolio->tahun }}</li>
-                                    <li><strong>Kategori:</strong> {{ $portfolio->kategori }}</li>
-                                </ul>
-                                <a href="{{ route('admin.portfolio.index') }}" class="btn btn-secondary">Kembali</a>
-                            </div>
-                        </div>
-                    </div>
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2>
+                    <i class="fas fa-city me-2" aria-hidden="true"></i>
+                    {{ $portfolio->nama_proyek }}
+                </h2>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('admin.portfolio.edit', $portfolio) }}" class="btn btn-sm btn-primary">
+                        <i class="fas fa-pen-to-square me-1" aria-hidden="true"></i> Edit
+                    </a>
+                    <a href="{{ route('admin.portfolio.index') }}" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1" aria-hidden="true"></i> Kembali
+                    </a>
                 </div>
             </div>
-        </main>
+
+            <div class="admin-card-body">
+                @if($portfolio->gambar)
+                    <div class="mb-4 text-center bg-light rounded-3 p-2 border">
+                        <img src="{{ Storage::url($portfolio->gambar) }}"
+                             alt="{{ $portfolio->nama_proyek }}"
+                             class="rounded-2 img-fluid"
+                             style="max-height: 420px; object-fit: cover; width: 100%;">
+                    </div>
+                @endif
+
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6 col-md-3">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Kategori</label>
+                        <div><span class="badge bg-primary bg-opacity-10 text-primary fs-6">{{ $portfolio->kategori }}</span></div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Luas</label>
+                        <div class="fw-bold text-dark">{{ $portfolio->luas }}</div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Tahun Pelaksanaan</label>
+                        <div class="fw-bold text-dark">{{ $portfolio->tahun }}</div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Tanggal Dibuat</label>
+                        <div class="text-dark">{{ $portfolio->created_at->format('d M Y') }}</div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Judul Ringkas</label>
+                    <div class="fs-5 fw-bold text-dark">{{ $portfolio->judul }}</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="text-muted small fw-semibold text-uppercase d-block mb-2">Deskripsi Proyek</label>
+                    <div class="p-3 bg-light rounded-3 border text-dark" style="white-space: pre-line; line-height: 1.7;">
+                        {{ $portfolio->deskripsi }}
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between pt-3 border-top">
+                    <a href="{{ route('admin.portfolio.index') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1" aria-hidden="true"></i> Kembali ke Galeri Portofolio
+                    </a>
+
+                    <form method="POST"
+                          action="{{ route('admin.portfolio.destroy', $portfolio) }}"
+                          onsubmit="return confirm('Apakah Anda yakin ingin menghapus portofolio {{ addslashes($portfolio->nama_proyek) }}?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="fas fa-trash me-1" aria-hidden="true"></i> Hapus Portofolio
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 @endsection

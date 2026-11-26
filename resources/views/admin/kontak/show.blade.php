@@ -1,116 +1,125 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lihat Pesan Kontak - Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2a5f7f;
-            --accent: #e67e22;
-        }
-        body { background-color: #f8f9fa; font-family: 'Poppins', sans-serif; }
-        .sidebar { background: var(--primary); min-height: 100vh; color: white; padding: 2rem 0; width: 250px; }
-        .sidebar a { color: rgba(255,255,255,0.8); text-decoration: none; padding: 1rem 2rem; display: block; border-left: 4px solid transparent; }
-        .sidebar a:hover, .sidebar a.active { background-color: rgba(255,255,255,0.1); color: white; border-left-color: var(--accent); }
-        .sidebar .logo { text-align: center; margin-bottom: 2rem; font-weight: 700; font-size: 1.3rem; }
-        .navbar-admin { background: white; padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; border-radius: 8px; }
-        .navbar-admin h2 { color: var(--primary); font-weight: 700; margin: 0; }
-        .card { border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .detail-row { padding: 1rem; border-bottom: 1px solid #eee; }
-        .detail-row:last-child { border-bottom: none; }
-        .detail-label { color: var(--primary); font-weight: 600; width: 150px; }
-    </style>
-</head>
-<body>
-    <div class="d-flex">
-        <div class="sidebar">
-            <div class="logo"><i class="fas fa-building"></i> ADMIN</div>
-            <a href="{{ route('admin.dashboard') }}"><i class="fas fa-dashboard"></i> Dashboard</a>
-            <a href="{{ route('admin.kontak.index') }}" class="active"><i class="fas fa-envelope"></i> Pesan Kontak</a>
-            <a href="{{ route('admin.portfolio.index') }}"><i class="fas fa-images"></i> Portfolio</a>
-            <a href="{{ route('admin.layanan.index') }}"><i class="fas fa-cogs"></i> Layanan</a>
-            <hr style="border-color: rgba(255,255,255,0.2); margin: 2rem 0;">
-            <a href="{{ route('home') }}" style="color: var(--accent);"><i class="fas fa-external-link-alt"></i> Kembali</a>
-        </div>
+@extends('layouts.admin')
 
-        <div class="flex-grow-1">
-            <div class="navbar-admin" style="padding: 1rem 2rem; margin: 2rem 2rem 2rem 2rem;">
-                <h2>Detail Pesan Kontak</h2>
+@section('title', 'Rincian Pesan Kontak')
+@section('page_title', 'Rincian Pesan Kontak')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2>
+                    <i class="fas fa-envelope-open me-2" aria-hidden="true"></i>
+                    Informasi Pesan dari {{ $kontak->nama }}
+                </h2>
+                <div>
+                    @if($kontak->status === 'baru')
+                        <span class="badge bg-danger fs-6 px-3 py-2">Status: Baru</span>
+                    @elseif($kontak->status === 'dibaca')
+                        <span class="badge bg-secondary fs-6 px-3 py-2">Status: Dibaca</span>
+                    @else
+                        <span class="badge bg-success fs-6 px-3 py-2">Status: Dibalas</span>
+                    @endif
+                </div>
             </div>
 
-            <div style="padding: 2rem;">
-                <div class="card" style="max-width: 700px;">
-                    <div class="detail-row">
-                        <div style="display: flex;">
-                            <span class="detail-label">Nama:</span>
-                            <span>{{ $kontak->nama }}</span>
+            <div class="admin-card-body">
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Nama Lengkap</label>
+                        <div class="fs-5 fw-bold text-dark">{{ $kontak->nama }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Jenis Proyek</label>
+                        <div><span class="badge bg-light text-dark border fs-6">{{ $kontak->jenis_proyek }}</span></div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Nomor Telepon</label>
+                        <div class="fw-semibold text-dark">
+                            <i class="fas fa-phone fa-xs text-primary me-1" aria-hidden="true"></i>
+                            <a href="tel:{{ $kontak->telepon }}" class="text-decoration-none text-dark">{{ $kontak->telepon }}</a>
                         </div>
                     </div>
-                    <div class="detail-row">
-                        <div style="display: flex;">
-                            <span class="detail-label">Email:</span>
-                            <span><a href="mailto:{{ $kontak->email }}">{{ $kontak->email }}</a></span>
+                    <div class="col-sm-6">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Alamat Email</label>
+                        <div class="fw-semibold text-dark">
+                            <i class="fas fa-envelope fa-xs text-primary me-1" aria-hidden="true"></i>
+                            <a href="mailto:{{ $kontak->email }}" class="text-decoration-none text-dark">{{ $kontak->email }}</a>
                         </div>
                     </div>
-                    <div class="detail-row">
-                        <div style="display: flex;">
-                            <span class="detail-label">Telepon:</span>
-                            <span><a href="tel:{{ $kontak->telepon }}">{{ $kontak->telepon }}</a></span>
-                        </div>
-                    </div>
-                    <div class="detail-row">
-                        <div style="display: flex;">
-                            <span class="detail-label">Jenis Proyek:</span>
-                            <span>{{ $kontak->jenis_proyek }}</span>
-                        </div>
-                    </div>
-                    <div class="detail-row">
-                        <div style="display: flex;">
-                            <span class="detail-label">Status:</span>
-                            <span>
-                                <span class="badge" style="background-color: {{ $kontak->status == 'baru' ? '#3498db' : ($kontak->status == 'dibaca' ? '#95a5a6' : '#27ae60') }}">
-                                    {{ ucfirst($kontak->status) }}
-                                </span>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="detail-row">
-                        <div style="display: flex;">
-                            <span class="detail-label">Tanggal:</span>
-                            <span>{{ $kontak->created_at->format('d M Y H:i') }}</span>
-                        </div>
-                    </div>
-                    <div class="detail-row">
-                        <div>
-                            <strong style="color: var(--primary);">Pesan:</strong>
-                            <div style="margin-top: 0.5rem; color: #666; line-height: 1.6;">
-                                {{ nl2br($kontak->pesan) }}
-                            </div>
-                        </div>
+                    <div class="col-sm-6">
+                        <label class="text-muted small fw-semibold text-uppercase d-block mb-1">Tanggal Masuk</label>
+                        <div class="text-dark">{{ $kontak->created_at->format('d F Y, H:i') }} WIB ({{ $kontak->created_at->diffForHumans() }})</div>
                     </div>
                 </div>
 
-                <div class="mt-4" style="display: flex; gap: 1rem;">
-                    <a href="{{ route('admin.kontak.edit', $kontak) }}" class="btn btn-warning">
-                        <i class="fas fa-edit"></i> Edit
-                    </a>
-                    <form action="{{ route('admin.kontak.destroy', $kontak) }}" method="POST" style="display: inline;" onsubmit="return confirm('Yakin hapus?')">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="btn btn-danger">
-                            <i class="fas fa-trash"></i> Hapus
-                        </button>
+                <div class="mb-4">
+                    <label class="text-muted small fw-semibold text-uppercase d-block mb-2">Isi Pesan Pelanggan</label>
+                    <div class="p-3 bg-light rounded-3 border text-dark" style="white-space: pre-line; line-height: 1.7;">
+                        {{ $kontak->pesan }}
+                    </div>
+                </div>
+
+                <!-- Update Status Form -->
+                <div class="p-3 rounded-3 border bg-light mb-4">
+                    <h3 class="h6 fw-bold text-dark mb-3">Perbarui Status Penanganan</h3>
+                    <form method="POST" action="{{ route('admin.kontak.update', $kontak) }}" class="row g-2 align-items-center">
+                        @csrf
+                        @method('PUT')
+                        <input type="hidden" name="nama" value="{{ $kontak->nama }}">
+                        <input type="hidden" name="email" value="{{ $kontak->email }}">
+                        <input type="hidden" name="telepon" value="{{ $kontak->telepon }}">
+                        <input type="hidden" name="jenis_proyek" value="{{ $kontak->jenis_proyek }}">
+                        <input type="hidden" name="pesan" value="{{ $kontak->pesan }}">
+
+                        <div class="col-sm-8 col-md-6">
+                            <select name="status" class="form-select" aria-label="Ubah status respon pesan">
+                                <option value="baru" {{ $kontak->status === 'baru' ? 'selected' : '' }}>Baru (Belum Ditindaklanjuti)</option>
+                                <option value="dibaca" {{ $kontak->status === 'dibaca' ? 'selected' : '' }}>Dibaca (Sedang Ditinjau)</option>
+                                <option value="selesai" {{ $kontak->status === 'selesai' ? 'selected' : '' }}>Selesai (Sudah Dibalas)</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4 col-md-3">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-check me-1" aria-hidden="true"></i> Simpan Status
+                            </button>
+                        </div>
                     </form>
-                    <a href="{{ route('admin.kontak.index') }}" class="btn btn-secondary">
-                        <i class="fas fa-arrow-left"></i> Kembali
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="d-flex flex-wrap gap-2 justify-content-between pt-3 border-top">
+                    <a href="{{ route('admin.kontak.index') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1" aria-hidden="true"></i> Kembali ke Kotak Masuk
                     </a>
+
+                    <div class="d-flex gap-2">
+                        @php
+                            $cleanPhone = preg_replace('/[^0-9]/', '', $kontak->telepon);
+                            if (str_starts_with($cleanPhone, '0')) {
+                                $cleanPhone = '62' . substr($cleanPhone, 1);
+                            }
+                        @endphp
+                        <a href="https://wa.me/{{ $cleanPhone }}?text=Halo%20{{ urlencode($kontak->nama) }},%20kami%20dari%20BangunImpian%20ingin%20merespons%20pesan%20Anda."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-success">
+                            <i class="fab fa-whatsapp me-1" aria-hidden="true"></i> Balas via WhatsApp
+                        </a>
+
+                        <form method="POST"
+                              action="{{ route('admin.kontak.destroy', $kontak) }}"
+                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesan ini? Data tidak dapat dikembalikan.');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="fas fa-trash me-1" aria-hidden="true"></i> Hapus
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</div>
+@endsection
